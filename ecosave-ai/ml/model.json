@@ -1,0 +1,212 @@
+{
+  "model_type": "linear_regression_export_for_demo",
+  "note": "Coefficients exported for the browser demo simulator. Tree ensembles are evaluated in training; see model_metrics.json. Trained on SYNTHETIC data.",
+  "features": [
+    "day_of_week",
+    "month",
+    "temperature_c",
+    "rain_mm",
+    "is_holiday",
+    "promotion",
+    "unit_price_gbp",
+    "shelf_life_days",
+    "lag_1_demand",
+    "lag_7_demand",
+    "rolling_7_mean",
+    "cat_bakery",
+    "cat_sandwiches",
+    "cat_dairy",
+    "cat_produce",
+    "cat_ready_meals",
+    "dow_0",
+    "dow_1",
+    "dow_2",
+    "dow_3",
+    "dow_4",
+    "dow_5",
+    "dow_6"
+  ],
+  "feature_means": [
+    2.9897,
+    5.6233,
+    11.2244,
+    1.5299,
+    0.0068,
+    0.118,
+    2.2953,
+    3.9,
+    113.805,
+    113.3745,
+    113.4494,
+    0.2,
+    0.2,
+    0.2,
+    0.2,
+    0.2,
+    0.1438,
+    0.1438,
+    0.1438,
+    0.1421,
+    0.1421,
+    0.1421,
+    0.1421
+  ],
+  "feature_stds": [
+    2.0008,
+    3.2269,
+    5.9,
+    2.0424,
+    0.0825,
+    0.3226,
+    0.9261,
+    2.7,
+    54.4536,
+    54.2157,
+    48.1185,
+    0.4,
+    0.4,
+    0.4,
+    0.4,
+    0.4,
+    0.3509,
+    0.3509,
+    0.3509,
+    0.3492,
+    0.3492,
+    0.3492,
+    0.3492
+  ],
+  "coefficients": [
+    5.0544,
+    -1.5606,
+    1.6236,
+    -1.5385,
+    -1.7277,
+    12.7756,
+    -7.0447,
+    -5.2058,
+    5.5414,
+    8.5543,
+    31.0819,
+    -3.3284,
+    -0.2404,
+    3.2933,
+    -2.5645,
+    2.8401,
+    -2.0622,
+    -2.7836,
+    -1.9853,
+    -1.2992,
+    1.0632,
+    7.2126,
+    -0.1113
+  ],
+  "intercept": 113.9336,
+  "categories": [
+    "bakery",
+    "sandwiches",
+    "dairy",
+    "produce",
+    "ready_meals"
+  ],
+  "category_mean_demand": {
+    "bakery": 128.3,
+    "dairy": 140.6,
+    "produce": 106.1,
+    "ready_meals": 85.5,
+    "sandwiches": 106.1
+  },
+  "best_model": "gradient_boosting",
+  "metrics": {
+    "linear_regression": {
+      "MAE": 13.03,
+      "RMSE": 16.899,
+      "MAPE_pct": 13.22,
+      "bias": -0.711
+    },
+    "random_forest": {
+      "MAE": 12.603,
+      "RMSE": 16.595,
+      "MAPE_pct": 13.55,
+      "bias": 1.799
+    },
+    "gradient_boosting": {
+      "MAE": 11.438,
+      "RMSE": 14.909,
+      "MAPE_pct": 11.6,
+      "bias": -0.959
+    }
+  },
+  "chart_predicted_vs_actual": [
+    {
+      "date": "2025-12-17",
+      "actual": 859,
+      "predicted": 802
+    },
+    {
+      "date": "2025-12-18",
+      "actual": 998,
+      "predicted": 861
+    },
+    {
+      "date": "2025-12-19",
+      "actual": 1022,
+      "predicted": 1038
+    },
+    {
+      "date": "2025-12-20",
+      "actual": 1227,
+      "predicted": 1245
+    },
+    {
+      "date": "2025-12-21",
+      "actual": 1148,
+      "predicted": 1120
+    },
+    {
+      "date": "2025-12-22",
+      "actual": 810,
+      "predicted": 819
+    },
+    {
+      "date": "2025-12-23",
+      "actual": 888,
+      "predicted": 846
+    },
+    {
+      "date": "2025-12-24",
+      "actual": 922,
+      "predicted": 911
+    },
+    {
+      "date": "2025-12-25",
+      "actual": 488,
+      "predicted": 697
+    },
+    {
+      "date": "2025-12-26",
+      "actual": 516,
+      "predicted": 660
+    },
+    {
+      "date": "2025-12-27",
+      "actual": 1296,
+      "predicted": 1083
+    },
+    {
+      "date": "2025-12-28",
+      "actual": 1194,
+      "predicted": 1070
+    },
+    {
+      "date": "2025-12-29",
+      "actual": 974,
+      "predicted": 869
+    },
+    {
+      "date": "2025-12-30",
+      "actual": 867,
+      "predicted": 880
+    }
+  ]
+}

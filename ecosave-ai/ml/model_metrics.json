@@ -1,0 +1,28 @@
+{
+  "backend": "numpy-fallback",
+  "train_rows": 5840,
+  "test_rows": 1460,
+  "cutoff_date": "2025-08-07",
+  "data": "synthetic",
+  "models": {
+    "linear_regression": {
+      "MAE": 13.03,
+      "RMSE": 16.899,
+      "MAPE_pct": 13.22,
+      "bias": -0.711
+    },
+    "random_forest": {
+      "MAE": 12.603,
+      "RMSE": 16.595,
+      "MAPE_pct": 13.55,
+      "bias": 1.799
+    },
+    "gradient_boosting": {
+      "MAE": 11.438,
+      "RMSE": 14.909,
+      "MAPE_pct": 11.6,
+      "bias": -0.959
+    }
+  },
+  "best_model": "gradient_boosting"
+}

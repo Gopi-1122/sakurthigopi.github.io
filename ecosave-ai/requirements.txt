@@ -1,0 +1,8 @@
+numpy>=1.26
+pandas>=2.0
+fastapi>=0.110
+uvicorn>=0.29
+pydantic>=2.0
+# Optional: used automatically by ml/train.py when available
+# scikit-learn>=1.4
+# xgboost>=2.0

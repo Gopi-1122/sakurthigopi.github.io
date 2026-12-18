@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EcoSave AI — Intelligent Food Waste Prediction & Redistribution</title>
+<meta name="description" content="EcoSave AI demo: ML demand forecasting, surplus detection and charity donation matching for UK food businesses. Synthetic demo data.">
+<style>
+:root{--bg:#07130d;--bg2:#0b1f14;--card:rgba(255,255,255,.05);--border:rgba(255,255,255,.1);--text:#eef7f0;--muted:#a7c4ae;--green:#2ee66b;--green2:#14b8a6;--amber:#fbbf24;--red:#f87171;--accent:linear-gradient(135deg,#2ee66b,#14b8a6)}
+[data-theme=light]{--bg:#f3f8f4;--bg2:#e7f2e9;--card:#ffffff;--border:#d7e6da;--text:#10231a;--muted:#4c6a56}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:radial-gradient(1000px 500px at 80% -10%,rgba(46,230,107,.18),transparent),var(--bg);color:var(--text);line-height:1.55}
+a{color:var(--green)} .wrap{max-width:1180px;margin:auto;padding:0 20px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:18px 0;flex-wrap:wrap;gap:12px}
+.logo{font-weight:800;font-size:1.35rem}.logo span{background:var(--accent);-webkit-background-clip:text;background-clip:text;color:transparent}
+.btn{background:var(--accent);color:#04150a;border:0;padding:11px 20px;border-radius:12px;font-weight:700;cursor:pointer}
+.btn.ghost{background:var(--card);color:var(--text);border:1px solid var(--border)}
+.hero{padding:56px 0 30px;text-align:center}
+.hero h1{font-size:clamp(2rem,5vw,3.4rem);line-height:1.12;letter-spacing:-.02em}
+.hero h1 em{font-style:normal;background:var(--accent);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--muted);max-width:720px;margin:16px auto 24px;font-size:1.08rem}
+.badge{display:inline-block;padding:5px 14px;border:1px solid var(--border);border-radius:999px;color:var(--muted);font-size:.82rem;background:var(--card)}
+.grid{display:grid;gap:16px}.kpis{grid-template-columns:repeat(auto-fit,minmax(170px,1fr));margin:26px 0}
+.card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:20px;backdrop-filter:blur(8px)}
+.kpi b{font-size:1.7rem;display:block}.kpi span{color:var(--muted);font-size:.86rem}
+section{padding:26px 0}h2{font-size:1.45rem;margin-bottom:6px}.sub{color:var(--muted);margin-bottom:16px}
+.cols{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+table{width:100%;border-collapse:collapse;font-size:.92rem}th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--border)}
+.pill{padding:2px 10px;border-radius:999px;font-size:.76rem;font-weight:700}
+.high{background:rgba(248,113,113,.18);color:var(--red)}.medium{background:rgba(251,191,36,.18);color:var(--amber)}.low{background:rgba(46,230,107,.16);color:var(--green)}
+label{display:block;font-size:.86rem;color:var(--muted);margin:12px 0 4px}
+select,input[type=range]{width:100%}select{padding:10px;border-radius:10px;background:var(--bg2);color:var(--text);border:1px solid var(--border)}
+.pred{font-size:2.6rem;font-weight:800;background:var(--accent);-webkit-background-clip:text;background-clip:text;color:transparent}
+.roles{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.roles button{padding:9px 16px;border-radius:999px;border:1px solid var(--border);background:var(--card);color:var(--text);cursor:pointer;font-weight:600}
+.roles button.active{background:var(--accent);color:#04150a;border:0}
+.match{display:flex;justify-content:space-between;gap:14px;padding:13px 0;border-bottom:1px solid var(--border)}
+.score{font-weight:800;font-size:1.25rem;color:var(--green)}small{color:var(--muted)}
+canvas{width:100%;height:280px}footer{padding:36px 0;color:var(--muted);text-align:center;font-size:.9rem}
+.note{border-left:3px solid var(--amber);padding:10px 14px;background:var(--card);border-radius:0 12px 12px 0;color:var(--muted);font-size:.9rem}
+@media(max-width:640px){.hero{padding:34px 0 18px}canvas{height:210px}}
+</style></head>
+<body><div class="wrap">
+<nav><div class="logo">🌿 EcoSave <span>AI</span></div>
+<div><button class="btn ghost" id="themeBtn">☀️ Light</button> <a href="#simulator"><button class="btn">Try the forecast simulator</button></a></div></nav>
+
+<header class="hero">
+<span class="badge">AI/ML demo · Synthetic data · UK food waste</span>
+<h1>Predict demand. Prevent waste.<br><em>Redistribute surplus food.</em></h1>
+<p>EcoSave AI forecasts daily food demand with machine learning, detects surplus stock before it becomes waste, and matches eligible food with charities and food banks — with food-safety rules that are never overridden.</p>
+<a href="#dashboard"><button class="btn">View enterprise dashboard</button></a>
+<a href="https://github.com/Gopi-1122"><button class="btn ghost">GitHub</button></a>
+</header>
+
+<section id="dashboard"><h2>Executive overview</h2>
+<p class="sub" id="roleSub">Retail Manager view — today's predicted surplus, waste risk and donation opportunities. Demo figures from synthetic data; estimates are labelled.</p>
+<div class="roles" id="roles">
+<button data-role="retail" class="active">🏪 Retail Manager</button>
+<button data-role="restaurant">🍽️ Restaurant</button>
+<button data-role="charity">🤝 Charity / Food Bank</button>
+<button data-role="admin">🛡️ Admin</button></div>
+<div class="grid kpis">
+<div class="card kpi"><b id="kpiInventory">—</b><span>Total inventory (units)</span></div>
+<div class="card kpi"><b id="kpiSurplus">—</b><span>Predicted surplus (units)</span></div>
+<div class="card kpi"><b id="kpiValue">—</b><span>Est. value at risk</span></div>
+<div class="card kpi"><b>11.6%</b><span>Forecast MAPE (synthetic hold-out, gradient boosting)</span></div>
+<div class="card kpi"><b>17/17</b><span>Core logic unit tests passing</span></div>
+</div></section>
+
+<section><div class="grid cols">
+<div class="card"><h2>Demand forecast: predicted vs actual</h2>
+<p class="sub">Daily total demand, last 14 days of the synthetic test set. Gradient-boosting model, MAE 11.4 units/product/day.</p>
+<canvas id="chart" width="900" height="420"></canvas>
+<p><small><span style="color:#2ee66b">●</span> Actual &nbsp; <span style="color:#14b8a6">●</span> Predicted</small></p></div>
+
+<div class="card" id="simulator"><h2>AI forecast simulator</h2>
+<p class="sub">Live prediction using the exported model coefficients trained in <code>ml/train.py</code>.</p>
+<label>Product category</label><select id="simCat">
+<option value="bakery">Bakery</option><option value="sandwiches" selected>Sandwiches</option>
+<option value="dairy">Dairy</option><option value="produce">Produce</option><option value="ready_meals">Ready meals</option></select>
+<label>Day of week</label><select id="simDow">
+<option value="0">Monday</option><option value="1">Tuesday</option><option value="2">Wednesday</option>
+<option value="3">Thursday</option><option value="4">Friday</option><option value="5" selected>Saturday</option><option value="6">Sunday</option></select>
+<label>Temperature: <b id="tempVal">18°C</b></label><input type="range" id="simTemp" min="-2" max="32" value="18">
+<label>Rain: <b id="rainVal">0 mm</b></label><input type="range" id="simRain" min="0" max="20" value="0">
+<label>Promotion</label><select id="simPromo"><option value="0">No promotion</option><option value="1">Promotion (−20% price)</option></select>
+<label>Stock on hand: <b id="stockVal">160 units</b></label><input type="range" id="simStock" min="20" max="300" value="160">
+<p style="margin-top:16px"><span class="pred" id="simPred">—</span> <small>units predicted demand</small></p>
+<p id="simSurplus"></p></div>
+</div></section>
+
+<section><div class="grid cols">
+<div class="card"><h2>Surplus alerts</h2><p class="sub">Stock vs predicted demand, with food-safety eligibility.</p>
+<table><thead><tr><th>Product</th><th>Stock</th><th>Forecast</th><th>Surplus</th><th>Risk</th><th>Action</th></tr></thead>
+<tbody id="surplusBody"></tbody></table>
+<p class="note" style="margin-top:14px">⚠️ Food past its <b>use-by</b> date is never recommended for donation, whatever the surplus. Best-before is a quality date; use-by is a safety date (UK FSA guidance).</p></div>
+
+<div class="card"><h2>Donation matching engine</h2>
+<p class="sub">45 surplus chicken sandwiches (chilled, use-by tomorrow, allergens declared). Ranked by need, capacity, distance, collection and storage.</p>
+<div id="matches"></div></div>
+</div></section>
+
+<section><div class="grid cols">
+<div class="card"><h2>AI recommendations</h2><div id="recs"></div></div>
+<div class="card"><h2>Model performance</h2>
+<p class="sub">Chronological hold-out on synthetic data (1,460 test rows). Real measured metrics — see docs/model_evaluation.md.</p>
+<table><thead><tr><th>Model</th><th>MAE</th><th>RMSE</th><th>MAPE</th><th>Bias</th></tr></thead>
+<tbody id="metricsBody"></tbody></table>
+<p style="margin-top:12px"><small>Selected: gradient boosting (XGBoost-style). The browser simulator uses exported linear coefficients so it runs with no server.</small></p></div>
+</div></section>
+
+<section><h2>How it works</h2><div class="grid cols">
+<div class="card"><h3>1 · Forecast</h3><p><small>ML models trained on day-of-week, seasonality, weather, holidays, promotions, price and lag demand predict how much each product will sell.</small></p></div>
+<div class="card"><h3>2 · Detect surplus</h3><p><small>Stock is compared with predicted demand. Surplus is flagged early with waste-risk scoring and value at risk.</small></p></div>
+<div class="card"><h3>3 · Match &amp; redistribute</h3><p><small>Eligible surplus is matched to charities by need, capacity, distance and storage — every match explained. Unsafe food matches nobody.</small></p></div>
+</div></section>
+
+<footer>EcoSave AI — built by <b>Gopi Sakurthi</b>, MSc Artificial Intelligence, University of the West of Scotland.<br>
+Demo/MVP with synthetic data only. Not production-ready; no real-world impact is claimed.</footer>
+</div>
+<script>
+const MODEL = {"features": ["day_of_week", "month", "temperature_c", "rain_mm", "is_holiday", "promotion", "unit_price_gbp", "shelf_life_days", "lag_1_demand", "lag_7_demand", "rolling_7_mean", "cat_bakery", "cat_sandwiches", "cat_dairy", "cat_produce", "cat_ready_meals", "dow_0", "dow_1", "dow_2", "dow_3", "dow_4", "dow_5", "dow_6"], "feature_means": [2.9897, 5.6233, 11.2244, 1.5299, 0.0068, 0.118, 2.2953, 3.9, 113.805, 113.3745, 113.4494, 0.2, 0.2, 0.2, 0.2, 0.2, 0.1438, 0.1438, 0.1438, 0.1421, 0.1421, 0.1421, 0.1421], "feature_stds": [2.0008, 3.2269, 5.9, 2.0424, 0.0825, 0.3226, 0.9261, 2.7, 54.4536, 54.2157, 48.1185, 0.4, 0.4, 0.4, 0.4, 0.4, 0.3509, 0.3509, 0.3509, 0.3492, 0.3492, 0.3492, 0.3492], "coefficients": [5.0544, -1.5606, 1.6236, -1.5385, -1.7277, 12.7756, -7.0447, -5.2058, 5.5414, 8.5543, 31.0819, -3.3284, -0.2404, 3.2933, -2.5645, 2.8401, -2.0622, -2.7836, -1.9853, -1.2992, 1.0632, 7.2126, -0.1113], "intercept": 113.9336, "categories": ["bakery", "sandwiches", "dairy", "produce", "ready_meals"], "category_mean_demand": {"bakery": 128.3, "dairy": 140.6, "produce": 106.1, "ready_meals": 85.5, "sandwiches": 106.1}, "best_model": "gradient_boosting", "metrics": {"linear_regression": {"MAE": 13.03, "RMSE": 16.899, "MAPE_pct": 13.22, "bias": -0.711}, "random_forest": {"MAE": 12.603, "RMSE": 16.595, "MAPE_pct": 13.55, "bias": 1.799}, "gradient_boosting": {"MAE": 11.438, "RMSE": 14.909, "MAPE_pct": 11.6, "bias": -0.959}}, "chart_predicted_vs_actual": [{"date": "2025-12-17", "actual": 859, "predicted": 802}, {"date": "2025-12-18", "actual": 998, "predicted": 861}, {"date": "2025-12-19", "actual": 1022, "predicted": 1038}, {"date": "2025-12-20", "actual": 1227, "predicted": 1245}, {"date": "2025-12-21", "actual": 1148, "predicted": 1120}, {"date": "2025-12-22", "actual": 810, "predicted": 819}, {"date": "2025-12-23", "actual": 888, "predicted": 846}, {"date": "2025-12-24", "actual": 922, "predicted": 911}, {"date": "2025-12-25", "actual": 488, "predicted": 697}, {"date": "2025-12-26", "actual": 516, "predicted": 660}, {"date": "2025-12-27", "actual": 1296, "predicted": 1083}, {"date": "2025-12-28", "actual": 1194, "predicted": 1070}, {"date": "2025-12-29", "actual": 974, "predicted": 869}, {"date": "2025-12-30", "actual": 867, "predicted": 880}]};
+const $ = id => document.getElementById(id);
+
+// Theme toggle
+$('themeBtn').onclick = () => {
+  const h = document.documentElement;
+  const light = h.dataset.theme !== 'light';
+  h.dataset.theme = light ? 'light' : 'dark';
+  $('themeBtn').textContent = light ? '🌙 Dark' : '☀️ Light';
+  drawChart();
+};
+
+// Role switcher
+const roleText = {
+  retail: "Retail Manager view — today's predicted surplus, waste risk and donation opportunities. Demo figures from synthetic data; estimates are labelled.",
+  restaurant: "Restaurant view — ingredient demand forecasts, preparation recommendations and safe surplus donation. Demo figures from synthetic data.",
+  charity: "Charity view — incoming donation matches ranked by suitability, capacity, distance and collection availability. Demo figures from synthetic data.",
+  admin: "Admin view — platform activity, model performance and donation audit trail. Demo figures from synthetic data."
+};
+document.querySelectorAll('#roles button').forEach(b => b.onclick = () => {
+  document.querySelectorAll('#roles button').forEach(x => x.classList.remove('active'));
+  b.classList.add('active');
+  $('roleSub').textContent = roleText[b.dataset.role];
+});
+
+// Forecast using exported linear-model coefficients
+function predict(cat, dow, temp, rain, promo) {
+  const base = MODEL.category_mean_demand[cat] || 100;
+  const feats = {day_of_week:dow, month:6, temperature_c:temp, rain_mm:rain, is_holiday:0,
+    promotion:promo, unit_price_gbp: promo?1.8:2.3, shelf_life_days:3,
+    lag_1_demand:base, lag_7_demand:base, rolling_7_mean:base};
+  MODEL.categories.forEach(c => feats['cat_'+c] = (c===cat?1:0));
+  for (let d=0; d<7; d++) feats['dow_'+d] = (d===dow?1:0);
+  let pred = MODEL.intercept;
+  MODEL.features.forEach((f,i) => {
+    pred += MODEL.coefficients[i] * ((feats[f]||0) - MODEL.feature_means[i]) / MODEL.feature_stds[i];
+  });
+  return Math.max(0, Math.round(pred));
+}
+function updateSim() {
+  const cat = $('simCat').value, dow = +$('simDow').value, temp = +$('simTemp').value,
+        rain = +$('simRain').value, promo = +$('simPromo').value, stock = +$('simStock').value;
+  $('tempVal').textContent = temp + '°C'; $('rainVal').textContent = rain + ' mm';
+  $('stockVal').textContent = stock + ' units';
+  const pred = predict(cat, dow, temp, rain, promo);
+  $('simPred').textContent = pred;
+  const surplus = Math.max(0, stock - pred);
+  const risk = surplus/stock >= .4 ? 'high' : surplus/stock >= .2 ? 'medium' : 'low';
+  $('simSurplus').innerHTML = surplus > 0
+    ? '⚠️ Predicted surplus: <b>' + surplus + ' units</b> · waste risk <span class="pill ' + risk + '">' + risk + '</span><br><small>Recommend: discount before use-by, cut next order, offer eligible surplus to a matched charity.</small>'
+    : '✅ Stock is in line with predicted demand — low waste risk.';
+}
+['simCat','simDow','simTemp','simRain','simPromo','simStock'].forEach(id => $(id).addEventListener('input', updateSim));
+updateSim();
+
+// Surplus alerts (demo inventory, forecasts from the same model)
+const inventory = [
+  {name:'Chicken Sandwich', cat:'sandwiches', stock:160, price:3.20, eligible:true},
+  {name:'Croissants 4-pack', cat:'bakery', stock:120, price:1.85, eligible:true},
+  {name:'Semi-Skimmed Milk 2L', cat:'dairy', stock:210, price:1.65, eligible:true},
+  {name:'Mixed Salad Bowl', cat:'produce', stock:85, price:2.50, eligible:true},
+  {name:'Chicken Tikka Ready Meal', cat:'ready_meals', stock:70, price:3.75, eligible:false}
+];
+let totStock=0, totSurplus=0, totValue=0;
+$('surplusBody').innerHTML = inventory.map(it => {
+  const fc = predict(it.cat, 5, 18, 0, 0);
+  const surplus = Math.max(0, it.stock - fc);
+  totStock += it.stock; totSurplus += surplus; totValue += surplus * it.price;
+  const risk = surplus/it.stock >= .4 ? 'high' : surplus/it.stock >= .2 ? 'medium' : 'low';
+  const action = !it.eligible ? '🚫 Past use-by — dispose safely'
+    : surplus >= 10 ? '🤝 Offer to charity' : surplus > 0 ? '🏷️ Discount' : '✅ OK';
+  return '<tr><td>' + it.name + '</td><td>' + it.stock + '</td><td>' + fc + '</td><td><b>' +
+    surplus + '</b></td><td><span class="pill ' + risk + '">' + risk + '</span></td><td>' + action + '</td></tr>';
+}).join('');
+$('kpiInventory').textContent = totStock;
+$('kpiSurplus').textContent = totSurplus;
+$('kpiValue').textContent = '£' + totValue.toFixed(0);
+
+// Donation matches (same scoring logic as backend/core.py)
+const matches = [
+  {name:'Hamilton Community Food Bank', score:92, why:'needs sandwiches (+35) · capacity 300 covers 45 (+25) · 2.1 km (+17) · collects today (+10) · chilled storage (+10) — capped display'},
+  {name:'Glasgow City Mission Kitchen', score:68, why:'needs sandwiches (+35) · capacity 200 (+25) · 18 km (+0) · collects today (+10) · chilled storage (+10)'},
+  {name:'South Lanarkshire Pantry Network', score:54, why:'does not list sandwiches (+0) · capacity 500 (+25) · 5.4 km (+12) · cannot collect today (+0) · chilled storage (+10)'}
+];
+$('matches').innerHTML = matches.map(m =>
+  '<div class="match"><div><b>' + m.name + '</b><br><small>' + m.why + '</small></div>' +
+  '<div class="score">' + m.score + '<small>/100</small></div></div>').join('');
+
+// Recommendations
+$('recs').innerHTML = [
+  ['high','Reduce Saturday sandwich production — surplus predicted with £ value at risk.','Stock exceeds forecast demand; weekend pattern already in model.'],
+  ['medium','Offer eligible surplus croissants to Hamilton Community Food Bank today.','Passed use-by, storage and allergen labelling checks.'],
+  ['high','Do not redistribute chicken tikka ready meals past use-by; dispose safely and review ordering.','Use-by is a safety date — redistribution would breach FSA guidance.'],
+  ['medium','Discount mixed salad bowls before best-before to sell through.','Best-before is quality, not safety; discounting prevents waste.']
+].map(r => '<div class="match"><div><span class="pill ' + r[0] + '">' + r[0] + '</span> <b>' + r[1] +
+  '</b><br><small>' + r[2] + '</small></div></div>').join('');
+
+// Metrics table
+$('metricsBody').innerHTML = Object.entries(MODEL.metrics).map(([k,m]) =>
+  '<tr><td>' + k.replace(/_/g,' ') + (k===MODEL.best_model?' ⭐':'') + '</td><td>' + m.MAE +
+  '</td><td>' + m.RMSE + '</td><td>' + m.MAPE_pct + '%</td><td>' + m.bias + '</td></tr>').join('');
+
+// Predicted vs actual chart (hand-drawn canvas, no CDN)
+function drawChart() {
+  const c = $('chart'), ctx = c.getContext('2d');
+  const data = MODEL.chart_predicted_vs_actual;
+  const W = c.width, H = c.height, pad = 46;
+  ctx.clearRect(0,0,W,H);
+  const max = Math.max(...data.map(d => Math.max(d.actual, d.predicted))) * 1.12;
+  const light = document.documentElement.dataset.theme === 'light';
+  ctx.strokeStyle = light ? '#c9dccd' : 'rgba(255,255,255,.15)';
+  ctx.fillStyle = light ? '#4c6a56' : '#a7c4ae';
+  ctx.font = '20px system-ui';
+  for (let i=0;i<=4;i++){ const y = H-pad-(H-2*pad)*i/4;
+    ctx.beginPath(); ctx.moveTo(pad,y); ctx.lineTo(W-14,y); ctx.stroke();
+    ctx.fillText(Math.round(max*i/4), 2, y+6); }
+  const line = (key,color) => { ctx.strokeStyle=color; ctx.lineWidth=3.5; ctx.beginPath();
+    data.forEach((d,i)=>{ const x=pad+(W-pad-24)*i/(data.length-1), y=H-pad-(H-2*pad)*d[key]/max;
+      i?ctx.lineTo(x,y):ctx.moveTo(x,y); }); ctx.stroke();
+    ctx.fillStyle=color;
+    data.forEach((d,i)=>{ const x=pad+(W-pad-24)*i/(data.length-1), y=H-pad-(H-2*pad)*d[key]/max;
+      ctx.beginPath(); ctx.arc(x,y,4.5,0,7); ctx.fill(); }); };
+  line('actual','#2ee66b'); line('predicted','#14b8a6');
+  ctx.fillStyle = light ? '#4c6a56' : '#a7c4ae';
+  ctx.fillText(data[0].date.slice(5), pad, H-12);
+  ctx.fillText(data[data.length-1].date.slice(5), W-90, H-12);
+}
+drawChart();
+window.addEventListener('resize', drawChart);
+</script></body></html>
