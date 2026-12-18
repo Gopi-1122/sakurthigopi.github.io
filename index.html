@@ -1,109 +1,804 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en-GB">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Professional portfolio website showcasing skills, work, and achievements">
-    <meta name="keywords" content="portfolio, professional website, resume, logo design">
-    <title>Gopi Sakurthi - Portfolio</title>
-    <link rel="stylesheet" href="styles.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="Gopi Sakurthi — AI/ML Engineer and MSc Artificial Intelligence student at the University of the West of Scotland. Machine learning, deep learning and generative AI projects.">
+<meta name="author" content="Gopi Sakurthi">
+<meta property="og:title" content="Gopi Sakurthi — AI/ML Engineer">
+<meta property="og:description" content="Building intelligent solutions with Artificial Intelligence and Machine Learning at the University of the West of Scotland.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:,">
+<title>Gopi Sakurthi — AI/ML Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#030712; --bg2:#060b1d; --navy:#0a1230;
+  --ink:#f2f6ff; --muted:#a7b4d4; --faint:#7282a8;
+  --blue:#38bdf8; --electric:#2563eb; --violet:#8b5cf6; --purple:#c084fc; --cyan:#22d3ee;
+  --line:rgba(147,178,255,.16); --glass:rgba(15,23,52,.55); --glass2:rgba(255,255,255,.045);
+  --grad:linear-gradient(92deg,#38bdf8 0%,#6366f1 48%,#c084fc 100%);
+  --radius:22px; --max:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:92px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Manrope,system-ui,sans-serif;line-height:1.65;overflow-x:hidden;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+::selection{background:#6366f1;color:#fff}
+a{color:inherit}
+img,svg{max-width:100%}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:8px}
+
+/* ambient background */
+.ambient{position:fixed;inset:0;z-index:-2;background:
+  radial-gradient(900px 560px at 85% -10%,rgba(99,102,241,.28),transparent 60%),
+  radial-gradient(800px 520px at -10% 22%,rgba(14,116,233,.20),transparent 60%),
+  radial-gradient(700px 500px at 55% 110%,rgba(139,92,246,.16),transparent 60%),
+  linear-gradient(180deg,#030712,#060b1d 45%,#030712)}
+.grid-bg{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.5;
+  background-image:linear-gradient(rgba(120,160,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(120,160,255,.05) 1px,transparent 1px);
+  background-size:56px 56px;
+  -webkit-mask-image:radial-gradient(ellipse 90% 60% at 50% 0%,#000 30%,transparent 75%);
+          mask-image:radial-gradient(ellipse 90% 60% at 50% 0%,#000 30%,transparent 75%)}
+#net{position:absolute;inset:0;width:100%;height:100%;opacity:.85}
+
+/* nav */
+header.nav{position:fixed;top:0;left:0;right:0;z-index:60;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  background:rgba(3,7,18,.66);border-bottom:1px solid var(--line)}
+.nav-in{max-width:var(--max);margin:0 auto;padding:0 22px;height:68px;display:flex;align-items:center;gap:20px}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;font-family:Sora,sans-serif;font-weight:800;letter-spacing:-.02em;min-height:44px}
+.brand .mark{width:38px;height:38px;border-radius:11px;background:var(--grad);display:grid;place-items:center;font-size:.82rem;color:#fff;box-shadow:0 8px 24px rgba(99,102,241,.45)}
+.brand small{display:block;font-family:"JetBrains Mono",monospace;font-weight:500;font-size:.6rem;letter-spacing:.16em;color:var(--faint);text-transform:uppercase}
+nav.links{margin-left:auto;display:flex;gap:4px}
+nav.links a{text-decoration:none;color:var(--muted);font-weight:700;font-size:.92rem;padding:10px 13px;border-radius:10px;min-height:44px;display:inline-flex;align-items:center;transition:.25s}
+nav.links a:hover,nav.links a.active{color:#fff;background:rgba(99,102,241,.16)}
+.nav-cta{margin-left:8px}
+.menu-btn{display:none;margin-left:auto;width:46px;height:46px;border-radius:12px;border:1px solid var(--line);background:var(--glass2);color:#fff;font-size:1.25rem}
+.mobile-menu{display:none;padding:10px 18px 18px;border-top:1px solid var(--line);background:rgba(3,7,18,.94)}
+.mobile-menu.open{display:grid;gap:4px}
+.mobile-menu a{text-decoration:none;font-weight:700;color:var(--muted);padding:13px 14px;border-radius:12px;min-height:48px}
+.mobile-menu a:hover{background:rgba(99,102,241,.16);color:#fff}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:50px;padding:13px 24px;border-radius:14px;
+  font-weight:800;font-size:.96rem;text-decoration:none;border:1px solid transparent;transition:transform .25s,box-shadow .25s,background .25s}
+.btn svg{width:18px;height:18px;flex:none}
+.btn-primary{background:var(--grad);color:#fff;box-shadow:0 12px 34px rgba(99,102,241,.42)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 18px 42px rgba(99,102,241,.55)}
+.btn-ghost{background:var(--glass2);border-color:var(--line);color:var(--ink);backdrop-filter:blur(10px)}
+.btn-ghost:hover{transform:translateY(-2px);border-color:rgba(147,178,255,.45);background:rgba(99,102,241,.14)}
+.btn-sm{min-height:44px;padding:10px 18px;font-size:.9rem;border-radius:12px}
+
+.wrap{max-width:var(--max);margin:0 auto;padding:0 22px}
+section{padding:104px 0 8px;position:relative}
+.eyebrow{font-family:"JetBrains Mono",monospace;font-size:.74rem;letter-spacing:.22em;text-transform:uppercase;color:var(--cyan);display:flex;align-items:center;gap:12px;margin:0 0 14px}
+.eyebrow::before{content:"";width:34px;height:1px;background:var(--grad)}
+h1,h2,h3{font-family:Sora,sans-serif;letter-spacing:-.025em;line-height:1.12;margin:0}
+h2{font-size:clamp(1.9rem,4.4vw,2.9rem);font-weight:800}
+.sec-lede{color:var(--muted);max-width:640px;margin:16px 0 0;font-size:1.05rem}
+.grad-text{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* hero */
+.hero{position:relative;padding:158px 0 84px;overflow:hidden}
+.hero-in{position:relative;display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center}
+.pill{display:inline-flex;align-items:center;gap:9px;padding:8px 15px;border-radius:999px;border:1px solid rgba(52,211,153,.35);
+  background:rgba(52,211,153,.09);color:#6ee7b7;font-weight:700;font-size:.84rem}
+.pill .dot{width:8px;height:8px;border-radius:50%;background:#34d399;box-shadow:0 0 0 0 rgba(52,211,153,.6);animation:pulse 2.2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 9px rgba(52,211,153,0)}100%{box-shadow:0 0 0 0 rgba(52,211,153,0)}}
+.hero h1{font-size:clamp(2.7rem,6.6vw,4.6rem);font-weight:800;margin:24px 0 0}
+.role{font-family:Sora,sans-serif;font-size:clamp(1.15rem,2.6vw,1.55rem);font-weight:700;margin:18px 0 0;color:#dbe7ff;min-height:1.5em}
+.role .typed{color:var(--cyan)}
+.caret{display:inline-block;width:3px;height:1.05em;background:var(--purple);vertical-align:-.15em;margin-left:3px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.hero p.lede{color:var(--muted);font-size:1.09rem;max-width:580px;margin:18px 0 0}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
+.socials{display:flex;gap:12px;margin-top:30px;align-items:center}
+.socials span{color:var(--faint);font-size:.85rem;font-weight:700;margin-right:2px}
+.soc{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;border:1px solid var(--line);background:var(--glass2);color:var(--muted);transition:.25s}
+.soc:hover{color:#fff;transform:translateY(-3px);border-color:rgba(147,178,255,.5);background:rgba(99,102,241,.18)}
+.soc svg{width:21px;height:21px}
+.hero-facts{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:38px;padding-top:26px;border-top:1px solid var(--line);color:var(--muted);font-size:.92rem}
+.hero-facts b{color:#fff;font-family:Sora,sans-serif}
+
+/* portrait card */
+.portrait-wrap{position:relative;justify-self:center;width:min(380px,100%)}
+.portrait{position:relative;border-radius:30px;padding:14px;background:linear-gradient(160deg,rgba(56,189,248,.35),rgba(139,92,246,.35) 55%,rgba(255,255,255,.06));
+  box-shadow:0 34px 80px rgba(0,0,0,.55)}
+.portrait-in{border-radius:22px;overflow:hidden;background:radial-gradient(420px 320px at 50% 0%,#16235c,#070d24 70%);aspect-ratio:4/4.6;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;position:relative}
+.portrait-in::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(147,178,255,.22) 1px,transparent 1.4px);background-size:22px 22px;opacity:.5}
+.avatar-ring{position:relative;width:168px;height:168px;border-radius:50%;display:grid;place-items:center}
+.avatar-ring::before{content:"";position:absolute;inset:0;border-radius:50%;
+  background:conic-gradient(from 210deg,#38bdf8,#6366f1,#c084fc,#38bdf8);animation:spinSlow 14s linear infinite}
+.avatar-ring::after{content:"";position:absolute;inset:5px;border-radius:50%;background:#0a1230}
+@keyframes spinSlow{to{transform:rotate(360deg)}}
+.avatar-mono{position:relative;z-index:1;font-family:Sora,sans-serif;font-weight:800;font-size:3.4rem;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.portrait-name{position:relative;font-family:Sora,sans-serif;font-weight:800;font-size:1.3rem;margin-top:14px}
+.portrait-sub{position:relative;color:var(--muted);font-size:.9rem;text-align:center;padding:0 26px}
+.chip-float{position:absolute;z-index:2;display:flex;align-items:center;gap:8px;padding:10px 15px;border-radius:14px;font-weight:800;font-size:.83rem;
+  background:rgba(10,18,48,.82);border:1px solid var(--line);backdrop-filter:blur(12px);box-shadow:0 16px 38px rgba(0,0,0,.45);animation:floaty 5.5s ease-in-out infinite}
+.chip-float i{width:9px;height:9px;border-radius:50%;background:var(--cyan);flex:none}
+.chip-a{top:26px;left:-34px}.chip-b{top:38%;right:-42px;animation-delay:-2s}.chip-b i{background:var(--purple)}
+.chip-c{bottom:-18px;left:26px;animation-delay:-3.6s}.chip-c i{background:#34d399}
+@keyframes floaty{50%{transform:translateY(-10px)}}
+.scroll-hint{display:flex;justify-content:center;margin-top:64px;color:var(--faint);font-family:"JetBrains Mono",monospace;font-size:.72rem;letter-spacing:.24em;text-transform:uppercase;text-decoration:none;min-height:44px;align-items:center;gap:10px}
+.scroll-hint::after{content:"↓";animation:bob 1.8s ease-in-out infinite;font-size:.95rem}
+@keyframes bob{50%{transform:translateY(5px)}}
+
+/* cards / glass */
+.glass{background:var(--glass);border:1px solid var(--line);border-radius:var(--radius);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.reveal{opacity:1;transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.js .reveal:not(.in){opacity:0;transform:translateY(26px)}
+.reveal.in{opacity:1;transform:none}
+
+/* about */
+.about-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:26px;margin-top:46px}
+.about-card{padding:36px}
+.about-card p{color:var(--muted);margin:0 0 16px;font-size:1.02rem}
+.about-card p b{color:#fff}
+.focus-list{list-style:none;margin:24px 0 0;padding:0;display:grid;gap:12px}
+.focus-list li{display:flex;gap:13px;align-items:flex-start;color:var(--muted)}
+.focus-list .tick{flex:none;width:26px;height:26px;border-radius:9px;display:grid;place-items:center;background:rgba(99,102,241,.18);color:var(--cyan);margin-top:1px}
+.focus-list .tick svg{width:14px;height:14px}
+.focus-list b{color:#fff}
+.snapshot{padding:30px;display:flex;flex-direction:column;gap:0}
+.snapshot h3{font-size:1.05rem;margin-bottom:8px}
+.snap-row{display:flex;justify-content:space-between;gap:18px;padding:15px 0;border-bottom:1px solid var(--line);font-size:.94rem}
+.snap-row:last-of-type{border-bottom:0}
+.snap-row span{color:var(--faint);font-weight:700}
+.snap-row b{text-align:right;font-weight:800}
+.snapshot .btn{margin-top:20px}
+
+/* skills */
+.skill-filters{display:flex;flex-wrap:wrap;gap:10px;margin-top:38px}
+.filter-btn{min-height:46px;padding:10px 20px;border-radius:999px;border:1px solid var(--line);background:var(--glass2);color:var(--muted);font-weight:800;transition:.25s}
+.filter-btn:hover{color:#fff}
+.filter-btn.on{background:var(--grad);color:#fff;border-color:transparent;box-shadow:0 10px 28px rgba(99,102,241,.4)}
+.skills-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:26px}
+.skill-card{padding:28px;transition:transform .35s,border-color .35s,opacity .35s;position:relative;overflow:hidden}
+.skill-card::before{content:"";position:absolute;inset:0 0 auto;height:3px;background:var(--grad);opacity:0;transition:.35s}
+.skill-card:hover{transform:translateY(-6px);border-color:rgba(147,178,255,.42)}
+.skill-card:hover::before{opacity:1}
+.skill-card.hide{display:none}
+.skill-ico{width:54px;height:54px;border-radius:16px;display:grid;place-items:center;background:linear-gradient(145deg,rgba(56,189,248,.22),rgba(139,92,246,.24));color:var(--cyan);margin-bottom:18px}
+.skill-ico svg{width:26px;height:26px}
+.skill-card h3{font-size:1.12rem}
+.skill-card>p{color:var(--muted);font-size:.93rem;margin:9px 0 18px}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tag{font-family:"JetBrains Mono",monospace;font-size:.76rem;font-weight:500;padding:6px 12px;border-radius:999px;background:rgba(99,102,241,.13);border:1px solid rgba(129,140,248,.3);color:#c7d2fe}
+.meter{height:6px;border-radius:99px;background:rgba(255,255,255,.08);margin-top:20px;overflow:hidden}
+.meter i{display:block;height:100%;width:0;border-radius:99px;background:var(--grad);transition:width 1.2s cubic-bezier(.2,.7,.2,1) .15s}
+.in .meter i{width:var(--w)}
+
+/* projects */
+.projects-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:46px}
+.project{overflow:hidden;display:flex;flex-direction:column;transition:transform .4s,border-color .4s,box-shadow .4s}
+.project:hover{transform:translateY(-8px);border-color:rgba(147,178,255,.45);box-shadow:0 30px 60px rgba(0,0,0,.45)}
+.thumb{position:relative;aspect-ratio:16/9.4;overflow:hidden}
+.thumb svg{width:100%;height:100%;display:block;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.project:hover .thumb svg{transform:scale(1.06)}
+.status{position:absolute;top:14px;left:14px;font-family:"JetBrains Mono",monospace;font-size:.68rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
+  padding:6px 11px;border-radius:999px;background:rgba(3,7,18,.72);border:1px solid rgba(147,178,255,.4);color:#bfdbfe;backdrop-filter:blur(8px)}
+.project-body{padding:26px;display:flex;flex-direction:column;flex:1}
+.project-body h3{font-size:1.22rem}
+.project-body p{color:var(--muted);font-size:.95rem;margin:11px 0 18px}
+.project-body .tags{margin-bottom:22px}
+.project-actions{margin-top:auto;display:flex;gap:11px;flex-wrap:wrap}
+.project-actions .btn{flex:1}
+
+/* education + certs */
+.edu-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:24px;margin-top:46px}
+.edu-card{padding:36px;position:relative;overflow:hidden}
+.edu-card::after{content:"UWS";position:absolute;right:-8px;bottom:-34px;font-family:Sora,sans-serif;font-weight:800;font-size:7rem;color:rgba(129,140,248,.08);letter-spacing:-.04em}
+.edu-badge{display:inline-flex;padding:7px 14px;border-radius:999px;background:rgba(56,189,248,.13);border:1px solid rgba(56,189,248,.35);color:#7dd3fc;font-family:"JetBrains Mono",monospace;font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.edu-card h3{font-size:1.65rem;margin:20px 0 6px}
+.edu-card .uni{font-weight:800;color:#dbe7ff;font-size:1.05rem}
+.edu-card p{color:var(--muted);margin:14px 0 0;max-width:480px;position:relative;z-index:1}
+.edu-meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px;position:relative;z-index:1}
+.edu-meta span{padding:8px 14px;border-radius:11px;background:var(--glass2);border:1px solid var(--line);font-weight:700;font-size:.87rem;color:var(--muted)}
+.certs{display:grid;gap:24px}
+.cert{padding:26px;display:flex;gap:20px;align-items:flex-start;transition:transform .35s,border-color .35s}
+.cert:hover{transform:translateY(-5px);border-color:rgba(147,178,255,.45)}
+.cert-seal{flex:none;width:64px;height:64px;border-radius:18px;display:grid;place-items:center;background:linear-gradient(145deg,rgba(251,191,36,.2),rgba(139,92,246,.22));color:#fcd34d}
+.cert-seal svg{width:30px;height:30px}
+.cert h3{font-size:1.08rem}
+.cert .issuer{color:var(--cyan);font-weight:800;font-size:.88rem;margin-top:3px}
+.cert p{color:var(--muted);font-size:.92rem;margin:8px 0 0}
+
+/* journey */
+.timeline{margin-top:48px;position:relative;padding-left:34px}
+.timeline::before{content:"";position:absolute;left:9px;top:8px;bottom:8px;width:2px;background:linear-gradient(180deg,var(--blue),var(--violet),transparent)}
+.t-item{position:relative;padding:0 0 34px}
+.t-item:last-child{padding-bottom:4px}
+.t-item::before{content:"";position:absolute;left:-33px;top:6px;width:16px;height:16px;border-radius:50%;background:var(--bg);border:3px solid var(--violet);box-shadow:0 0 0 5px rgba(139,92,246,.16)}
+.t-item .when{font-family:"JetBrains Mono",monospace;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--cyan)}
+.t-item h3{font-size:1.18rem;margin:7px 0 7px}
+.t-item p{color:var(--muted);margin:0;max-width:700px}
+
+/* contact */
+.contact-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:24px;margin-top:46px}
+.contact-info{padding:34px}
+.contact-info h3{font-size:1.35rem}
+.contact-info>p{color:var(--muted);margin:12px 0 26px}
+.c-row{display:flex;align-items:center;gap:15px;padding:15px 0;border-top:1px solid var(--line);text-decoration:none;min-height:64px}
+.c-row .c-ico{flex:none;width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:rgba(99,102,241,.16);color:var(--cyan)}
+.c-row .c-ico svg{width:20px;height:20px}
+.c-row small{display:block;color:var(--faint);font-weight:700;font-size:.78rem;text-transform:uppercase;letter-spacing:.1em}
+.c-row b{font-size:.98rem;word-break:break-all}
+.c-row .arrow{margin-left:auto;color:var(--faint)}
+.copy-btn{margin-top:22px;width:100%}
+form.contact-form{padding:34px;display:grid;gap:18px}
+.field label{display:block;font-weight:800;font-size:.9rem;margin-bottom:8px}
+.field input,.field textarea{width:100%;min-height:52px;padding:14px 16px;border-radius:14px;border:1px solid var(--line);
+  background:rgba(3,7,18,.55);color:var(--ink);font:inherit;transition:border-color .25s,box-shadow .25s}
+.field textarea{min-height:140px;resize:vertical}
+.field input:focus,.field textarea:focus{outline:none;border-color:var(--violet);box-shadow:0 0 0 4px rgba(139,92,246,.18)}
+.field input::placeholder,.field textarea::placeholder{color:var(--faint)}
+.form-note{color:var(--faint);font-size:.86rem;margin:0}
+.form-err{color:#fda4af;font-weight:700;font-size:.9rem;margin:0;display:none}
+.form-err.show{display:block}
+
+footer{margin-top:110px;border-top:1px solid var(--line);background:rgba(3,7,18,.6);backdrop-filter:blur(12px)}
+.foot-in{max-width:var(--max);margin:0 auto;padding:44px 22px calc(44px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between}
+.foot-in .built{font-family:Sora,sans-serif;font-weight:800}
+.foot-in .built span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.foot-in small{display:block;color:var(--faint);margin-top:5px;font-family:Manrope,sans-serif;font-weight:600}
+.foot-socials{display:flex;gap:11px}
+.to-top{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:11px 18px;border-radius:13px;border:1px solid var(--line);
+  background:var(--glass2);color:var(--muted);text-decoration:none;font-weight:800;transition:.25s}
+.to-top:hover{color:#fff;transform:translateY(-2px)}
+
+/* modal + toast */
+.modal-back{position:fixed;inset:0;z-index:90;background:rgba(2,5,14,.78);backdrop-filter:blur(8px);display:none;align-items:flex-end;justify-content:center;padding:0}
+.modal-back.open{display:flex}
+.modal{width:min(680px,100%);max-height:92dvh;overflow:auto;border-radius:26px 26px 0 0;background:#0a1230;border:1px solid var(--line);
+  padding:34px;animation:sheet .4s cubic-bezier(.2,.8,.25,1)}
+@keyframes sheet{from{transform:translateY(44px);opacity:0}}
+.modal .thumb{border-radius:18px;margin-bottom:24px}
+.modal h3{font-size:1.6rem}
+.modal p{color:var(--muted)}
+.modal h4{font-family:Sora,sans-serif;margin:24px 0 10px;font-size:1rem}
+.modal ul{margin:0;padding-left:20px;color:var(--muted);display:grid;gap:7px}
+.modal-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.modal-close{position:sticky;top:0;float:right;width:46px;height:46px;border-radius:13px;border:1px solid var(--line);background:var(--glass2);color:#fff;font-size:1.1rem;z-index:2}
+.toast{position:fixed;left:50%;bottom:calc(26px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translate(-50%,80px);z-index:100;
+  background:#101c44;border:1px solid rgba(147,178,255,.45);color:#fff;font-weight:800;padding:14px 22px;border-radius:15px;
+  box-shadow:0 20px 50px rgba(0,0,0,.5);transition:transform .45s cubic-bezier(.2,.8,.25,1);max-width:calc(100vw - 36px);text-align:center}
+.toast.show{transform:translate(-50%,0)}
+
+@media(min-width:761px){.modal-back{align-items:center;padding:26px}.modal{border-radius:26px}}
+@media(max-width:1020px){
+  .skills-grid,.projects-grid{grid-template-columns:repeat(2,1fr)}
+  nav.links a{padding:10px 9px;font-size:.88rem}
+}
+@media(max-width:860px){
+  nav.links,.nav-cta{display:none}
+  .menu-btn{display:block}
+  .hero{padding-top:126px}
+  .hero-in{grid-template-columns:1fr;gap:64px}
+  .portrait-wrap{width:min(340px,88vw)}
+  .chip-a{left:-8px}.chip-b{right:-8px}
+  .about-grid,.edu-grid,.contact-grid{grid-template-columns:1fr}
+  section{padding-top:78px}
+}
+@media(max-width:600px){
+  .wrap{padding:0 17px}
+  .skills-grid,.projects-grid{grid-template-columns:1fr}
+  .hero-ctas .btn{flex:1 1 100%}
+  .about-card,.edu-card,form.contact-form,.contact-info{padding:26px 22px}
+  .cert{flex-direction:column;gap:15px}
+  .modal{padding:24px 20px}
+  .project-actions .btn{flex:1 1 100%}
+  .foot-in{flex-direction:column;align-items:flex-start}
+  .hero-facts{gap:8px 18px}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .reveal{opacity:1;transform:none}
+}
+</style>
 </head>
 <body>
-    <!-- Homepage -->
-    <header>
-        <section id="home">
-            <div class="container">
-                <h1>Welcome to My Portfolio</h1>
-                <p>Hi, I'm Gopi Sakurthi, a professional specializing in logo creation and design.</p>
-                <img src="your-photo.jpg" alt="Gopi Sakurthi's Professional Photo">
-            </div>
-        </section>
-    </header>
+<div class="ambient" aria-hidden="true"></div>
+<div class="grid-bg" aria-hidden="true"></div>
 
-    <!-- About Me -->
-    <section id="about">
-        <div class="container">
-            <h2>About Me</h2>
-            <p>I'm passionate about design, specializing in creating logos that leave a lasting impression. With a background in graphic design and experience working on various logo projects, I aim to create visually appealing and unique designs tailored to each client's needs.</p>
-            <h3>Certifications & Qualifications</h3>
-            <ul>
-                <li>Logo Design Specialist Certification</li>
-                <li>Graphic Design Fundamentals</li>
-            </ul>
-        </div>
-    </section>
+<header class="nav">
+  <div class="nav-in">
+    <a class="brand" href="#top" aria-label="Gopi Sakurthi — home">
+      <span class="mark">GS</span>
+      <span>Gopi Sakurthi<small>AI / ML Engineer</small></span>
+    </a>
+    <nav class="links" aria-label="Primary">
+      <a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a>
+      <a href="#education">Education</a><a href="#certifications">Certifications</a><a href="#journey">Journey</a>
+    </nav>
+    <a class="btn btn-primary btn-sm nav-cta" href="#contact">Contact me</a>
+    <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false">☰</button>
+  </div>
+  <nav class="mobile-menu" id="mobileMenu" aria-label="Mobile">
+    <a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a>
+    <a href="#education">Education</a><a href="#certifications">Certifications</a>
+    <a href="#journey">Journey</a><a href="#contact">Contact</a>
+  </nav>
+</header>
 
-    <!-- Portfolio -->
-    <section id="portfolio">
-        <div class="container">
-            <h2>My Portfolio</h2>
-            <div class="project">
-                <h3>Logo Design Project</h3>
-                <img src="logo-project.jpg" alt="Logo Design Project">
-                <p>This project involved creating a logo for a local business that reflects their brand identity. The final design helped the business improve its visibility and customer recognition.</p>
-            </div>
+<main id="top">
+  <!-- HERO -->
+  <div class="hero">
+    <canvas id="net" aria-hidden="true"></canvas>
+    <div class="wrap hero-in">
+      <div>
+        <span class="pill"><span class="dot"></span> Open to AI/ML opportunities in the UK</span>
+        <h1>Hi, I’m<br><span class="grad-text">Gopi Sakurthi</span></h1>
+        <p class="role">AI/ML Engineer <span aria-hidden="true">|</span> <span class="typed" id="typed">Artificial Intelligence Enthusiast</span><span class="caret" aria-hidden="true"></span></p>
+        <p class="lede">Passionate about building intelligent solutions using Artificial Intelligence and Machine Learning. Currently pursuing my MSc in Artificial Intelligence at the University of the West of Scotland, developing practical skills and exploring innovative AI technologies.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-primary" href="data:application/octet-stream;base64,JVBERi0xLjQKJZOMi54gUmVwb3J0TGFiIEdlbmVyYXRlZCBQREYgZG9jdW1lbnQgKG9wZW5zb3VyY2UpCjEgMCBvYmoKPDwKL0YxIDIgMCBSIC9GMiAzIDAgUgo+PgplbmRvYmoKMiAwIG9iago8PAovQmFzZUZvbnQgL0hlbHZldGljYSAvRW5jb2RpbmcgL1dpbkFuc2lFbmNvZGluZyAvTmFtZSAvRjEgL1N1YnR5cGUgL1R5cGUxIC9UeXBlIC9Gb250Cj4+CmVuZG9iagozIDAgb2JqCjw8Ci9CYXNlRm9udCAvSGVsdmV0aWNhLUJvbGQgL0VuY29kaW5nIC9XaW5BbnNpRW5jb2RpbmcgL05hbWUgL0YyIC9TdWJ0eXBlIC9UeXBlMSAvVHlwZSAvRm9udAo+PgplbmRvYmoKNCAwIG9iago8PAovQSA8PAovUyAvVVJJIC9UeXBlIC9BY3Rpb24gL1VSSSAobWFpbHRvOnNha3VydGlnb3BpQGdtYWlsLmNvbSkKPj4gL0JvcmRlciBbIDAgMCAwIF0gL1JlY3QgWyAxMzEuNzA1IDcxNi4yODk4IDI0MC45NjggNzI4Ljg4OTggXSAvU3VidHlwZSAvTGluayAvVHlwZSAvQW5ub3QKPj4KZW5kb2JqCjUgMCBvYmoKPDwKL0EgPDwKL1MgL1VSSSAvVHlwZSAvQWN0aW9uIC9VUkkgKGh0dHBzOi8vd3d3LmxpbmtlZGluLmNvbS9pbi9nb3BpLXNha3VydGhpLWEwNTk5OTI5NCkKPj4gL0JvcmRlciBbIDAgMCAwIF0gL1JlY3QgWyAyNDkuNTM2IDcxNi4yODk4IDQzOC4wMzIgNzI4Ljg4OTggXSAvU3VidHlwZSAvTGluayAvVHlwZSAvQW5ub3QKPj4KZW5kb2JqCjYgMCBvYmoKPDwKL0Fubm90cyBbIDQgMCBSIDUgMCBSIF0gL0NvbnRlbnRzIDEwIDAgUiAvTWVkaWFCb3ggWyAwIDAgNTk1LjI3NTYgODQxLjg4OTggXSAvUGFyZW50IDkgMCBSIC9SZXNvdXJjZXMgPDwKL0ZvbnQgMSAwIFIgL1Byb2NTZXQgWyAvUERGIC9UZXh0IC9JbWFnZUIgL0ltYWdlQyAvSW1hZ2VJIF0KPj4gL1JvdGF0ZSAwIAogIC9UcmFucyA8PAoKPj4gL1R5cGUgL1BhZ2UKPj4KZW5kb2JqCjcgMCBvYmoKPDwKL1BhZ2VNb2RlIC9Vc2VOb25lIC9QYWdlcyA5IDAgUiAvVHlwZSAvQ2F0YWxvZwo+PgplbmRvYmoKOCAwIG9iago8PAovQXV0aG9yIChcKGFub255bW91c1wpKSAvQ3JlYXRpb25EYXRlIChEOjIwMjYxMjE2MjE0ODI5KzAwJzAwJykgL0NyZWF0b3IgKFwodW5zcGVjaWZpZWRcKSkgL0tleXdvcmRzICgpIC9Nb2REYXRlIChEOjIwMjYxMjE2MjE0ODI5KzAwJzAwJykgL1Byb2R1Y2VyIChSZXBvcnRMYWIgUERGIExpYnJhcnkgLSBcKG9wZW5zb3VyY2VcKSkgCiAgL1N1YmplY3QgKFwodW5zcGVjaWZpZWRcKSkgL1RpdGxlIChHb3BpIFNha3VydGhpIFJlc3VtZSkgL1RyYXBwZWQgL0ZhbHNlCj4+CmVuZG9iago5IDAgb2JqCjw8Ci9Db3VudCAxIC9LaWRzIFsgNiAwIFIgXSAvVHlwZSAvUGFnZXMKPj4KZW5kb2JqCjEwIDAgb2JqCjw8Ci9GaWx0ZXIgWyAvQVNDSUk4NURlY29kZSAvRmxhdGVEZWNvZGUgXSAvTGVuZ3RoIDIzMTUKPj4Kc3RyZWFtCkdhdWBUZ0pbJyYmcS9wbm5tcyY1JUdOSlZhOzpIIU5JZ2RbRj5NIm9dKz1qPFFIRjRXVigsMj5hZzw7aGojPTppZ1ZAOjdtKTFfRyZAdUs4M0kxMG4kNmQ0QmQvUWxMSkc0LDBHN2QuWV8wY1JKOGFjZkU9KV4+ZnFWcnU/U3I8bi4qIjcuZ2Q8TD1faS9QUDAwX2w8cCl0KHIvTVpvUSwrOj8xaGo6Kiw6SV9NNDkxQVVfLEc1YnFEJGQ9KlVxKjMiIUR0czNTTTNEcV9zMTBOJ2dSbz9BcmwwRFRsUWgxQEVGTEBwXydJNmhqJjFjKVgtPyEyV2YvRzU1QEBxbkA+KWQzMTQrNSktcmhsNmtHSGUzSWVbKy1jYWBZISdnYXNgM2ZwL2s4WiZkJ0hyN2NOJHBMQy1SNF9bcDdRWXJoSEkyX0JMPHIiQikkXVVKSEdkUjQmLlJVbG5qbCYrbWU+YD8hMkE9WDFsUyxZcltAJThyRmdPRDZMcCldPjxhNSteNGNqNV8vTEBzJj4vVTQ7JzNwT1NmVipaPSE+byMwI2JUckpkTCsnKVxDJ0VCKz9wbzJQajVvNDszVi9INy4zKFpJPnBtWSFlVzhqNVksOTUmIk08MEguVkFPYmc2a0M+OS0tTmxdSzRrRFNwV1I9NSZrXEg0Z1s/KEpJLCgoWi1RWHFoNjNHLm0oN1dMWy1JJDk8aF89TjN0Uig2ViVhWGloMHMuX0gicGQ6Y1ojPkVNNz8hbitHUCNBKS4iXC5wQU9YZ3ReUkQ3Mi1ZcCFWYW4ybic6ZEdVcEhLOVliVU9DMVJRMGQiKW9mZnRCOmZvbS5LWC9za0Mna0g3WEw9Oj1hc19TJ249QC0iVy9dPG8hW2pSSStaVnNpJCMiaiowMEJXaE11WlwiLV9iR0VUWkRRVjdtTkZkTF5WKE4ub2dPZ0deL1oxaC9eaEBmbSslPkBNWTE3UGVMMz80X0BaIWQ3UFc6U1xYX08lVS0qNGszRzN0aV5kV1RBPE0jYXNxJnBYTVVDWUojPG5VJzIvL1Q8Ol4hJDxrXUBlaChlTlppXk1UTzUnaCNKdWcjU2U/Rl1KVkQqJE88QGtNNz1pP0w1LlZNJUFqI0QnMU9vSS5OU0JSW1xvTi8/R2UtZFZsP3EnMzwlQj1xVjVsYjNbQ3JsMSlgZVInQm9FQz1PMlAiTmZGZjFBUkkkWWwxNHNcZlV1WCNnW0tkLSU5aVVrXS1xZUNzJm0sZjYuaVBbazg6KGVhOWpBX0VNZ21DaiZbZ1FEVSJualk6RzwtPl8sOzNaSF5AS0FeJjtDTiwxQz0lWUM/Q2lIQXUrNmxjLy9HMGUqXzQnSW9CSDlhZHBHbVsnTTFsXjB0czNLcmgsMlFENytia2VBSDEmbmUzWTslPltkV0BwXSJNSmRwN1FYOXA5ZTQtMDlmakQ8bj4uYVxcMl4kVF5SUyRcPUlcJDEzI010KW4mOWRSOzc4KTxtL01lLV1XWTFPVEplckpPPDpgazZwVk8pW2pXMEFkQGYkdHBuPEFwUlUjSllQQyZBLDdiJkdfLl5DYmlcYCNDWCV0UF9QU2c7TztoOVxDbzNSYUA4M0NlOUhSbU5ec05yT1g5YkY/VSYlIXV1cGxpIlNtUU1MQDBMSlA2NGxzbi9YZyFzKk5cbCdCUFAjUzRManMpWHEtZzRibyouI2VBcCxOWlJxODdkKG0pMFpAJ1xkcVcsbzI1RFJiQ11NZnNoYis3XD9ePyJ0U1VAaElgLjRmP0JLbVBvcGhfUXJLTCNKMlU6VDgsTWxKKjVNUktUZzQpR15oWzotMypcPUBxZkglMzNjTCI1RjkqMHIzc3FRY2whLj08O1JlJDRxPTlDWm5RZmBMcTBMa1NEJUljKnA6KiRbVEM/ImxsbnVnQ0FKaFgjRXQkP3U0azlOMEpocElHJV5VY2AkSCleazNVQDBMZFhsMVBCIUFPYV5HNzVuaFpaJy4vOEE8IkNsNUowaHROXT88XEdyZydUck0ybG8/Ijg4LWg5OickZiomPG8tKGw2KktKclhXdWYua0BhRDtyOTh1aGZASVw9N0NRdTFWYiFOTTkldVhkTUk+ODAvZydlYWhzMCYkP1YndF08K14hTTdcYzBWO3AyUD4rXSYwSV9NNV09KChVY1tWJnJkSSo+cWEtMGU5MSlrbG9JRFUlMUdeV0glTCJNSGktUlFlWkYjV1FeZkxdX18+Ul83LGlvXEVlXWFhMnAvMEAhV2NQXlx1VTdSXE1pZzQnbkBEQkpvbD9BSiN0Xi1jRSdlSzByLyZDIyJDamxMX3QyWkRzLmImRk84TWEpVVUsaWFFJ05GMydfO0FtJTghcVUkVC9uIy5aRURRY3M5TkdVJGYkSnBmJTFMOHEnTjstYllNLC5sYlZmIlNtZVQqKkBDMzE5NjBmWyRfM3RfbVwiWF4+YmFtTnFCbD4rZ289LUhmKiQ/O1IyQWRoQmZoKGIrLkwiJSVkbVJMMls4UzktaVgvRjQ0JEpZQmA2UGxKOiRsPEAoVlQ+OiohTykwS2g3aWFcLjI9XyhwZSFVcV9gKnUtUCpOY1U+Vk5XXydcb05tSmFxSnBGRlQ5SyJtcjxBNSovYm5oWz0hJyRsMWdNLmJwcCpdY2AsO15fc1RsJ0NAI1U7S0NSSF8wUChwUFdSU1cyQkQvUz1TWkdjIyFLKlhJcj4paHFzPzMvaFw7RyxbaiVfOmBrWkpuajJJYzNjVUdSYk5FSnUuS3IpVVpbUF4hdVVHK0osQWEnUi1NPlZQZkZhQiglU0JAUGVZISJvK186OEJFZEkqL3FBJWRHNW47Z2t0JlZwV28iKl9wVGUpZj9DIkUwSyhmTC9ZXlchWWJXP0VrRDUuX2NDOWY2SF8xZ0FlVlg8aydCSD5KbjlRZkJRN3E8O0NGK0NqTzE6RElXJy43MUM/IlIkOFpfW1hjbEhaa188MUJBbFhBMlBWcCVGYzE7dDw/V2JXVl8lIjtRZz4yQGhdQF1NUkBRTyxlUkhLRy5TZilaUkpKRyVydFlpIj00Z0AySmFZTzpvTyNNYk1LU34+ZW5kc3RyZWFtCmVuZG9iagp4cmVmCjAgMTEKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDYxIDAwMDAwIG4gCjAwMDAwMDAxMDIgMDAwMDAgbiAKMDAwMDAwMDIwOSAwMDAwMCBuIAowMDAwMDAwMzIxIDAwMDAwIG4gCjAwMDAwMDA0OTkgMDAwMDAgbiAKMDAwMDAwMDcwMCAwMDAwMCBuIAowMDAwMDAwOTI4IDAwMDAwIG4gCjAwMDAwMDA5OTYgMDAwMDAgbiAKMDAwMDAwMTI4MyAwMDAwMCBuIAowMDAwMDAxMzQyIDAwMDAwIG4gCnRyYWlsZXIKPDwKL0lEIApbPDJlNTAyNTk4MmRlNWExNDBkZGU0YjAzMDViMjM0M2ZmPjwyZTUwMjU5ODJkZTVhMTQwZGRlNGIwMzA1YjIzNDNmZj5dCiUgUmVwb3J0TGFiIGdlbmVyYXRlZCBQREYgZG9jdW1lbnQgLS0gZGlnZXN0IChvcGVuc291cmNlKQoKL0luZm8gOCAwIFIKL1Jvb3QgNyAwIFIKL1NpemUgMTEKPj4Kc3RhcnR4cmVmCjM3NDkKJSVFT0YK" download="Gopi_Sakurthi_CV.pdf">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4.5-4.5M12 15 7.5 10.5M4 20h16"/></svg>
+            Download CV</a>
+          <a class="btn btn-ghost" href="#projects">View My Projects
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m0 0-6-6m6 6-6 6"/></svg></a>
         </div>
-    </section>
+        <div class="socials">
+          <span>Connect</span>
+          <a class="soc" href="https://www.linkedin.com/in/gopi-sakurthi-a05999294" target="_blank" rel="noopener" aria-label="Gopi Sakurthi on LinkedIn">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.56V9h3.56v11.45Z"/></svg></a>
+          <a class="soc" href="https://github.com/Gopi-1122" target="_blank" rel="noopener" aria-label="Gopi Sakurthi on GitHub">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5A11.5 11.5 0 0 0 .5 12a11.5 11.5 0 0 0 7.86 10.93c.58.1.79-.25.79-.56v-2.17c-3.2.7-3.87-1.54-3.87-1.54-.53-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.12 3.05.74.81 1.18 1.83 1.18 3.09 0 4.41-2.68 5.38-5.24 1.28.41.36.78 1.06.78 2.14v3.17c0 .31.2.67.8.56A11.5 11.5 0 0 0 23.5 12 11.5 11.5 0 0 0 12 .5Z"/></svg></a>
+          <a class="soc" href="mailto:sakurtigopi@gmail.com" aria-label="Email Gopi Sakurthi">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.5 7 8.5 6 8.5-6"/></svg></a>
+        </div>
+        <div class="hero-facts">
+          <span><b>MSc</b> Artificial Intelligence</span>
+          <span><b>UWS</b> Scotland, UK</span>
+          <span><b>Focus</b> ML · Deep Learning · GenAI</span>
+        </div>
+      </div>
 
-    <!-- Skills -->
-    <section id="skills">
-        <div class="container">
-            <h2>Skills</h2>
-            <ul>
-                <li>Logo Creation</li>
-                <li>Adobe Illustrator</li>
-                <li>Photoshop</li>
-                <li>Branding & Visual Identity</li>
-            </ul>
-        </div>
-    </section>
+      <div class="portrait-wrap" aria-label="Profile portrait placeholder for Gopi Sakurthi">
+        <div class="chip-float chip-a"><i></i>Machine Learning</div>
+        <div class="chip-float chip-b"><i></i>Generative AI</div>
+        <div class="chip-float chip-c"><i></i>Python</div>
+        <div class="portrait"><div class="portrait-in">
+          <div class="avatar-ring"><span class="avatar-mono">GS</span></div>
+          <div class="portrait-name">Gopi Sakurthi</div>
+          <div class="portrait-sub">AI/ML Engineer · MSc Artificial Intelligence<br>University of the West of Scotland</div>
+        </div></div>
+      </div>
+    </div>
+    <div class="wrap"><a class="scroll-hint" href="#about">Scroll to explore</a></div>
+  </div>
 
-    <!-- Testimonials -->
-    <section id="testimonials">
-        <div class="container">
-            <h2>What People Say</h2>
-            <blockquote>
-                <p>"Gopi is a true professional with an exceptional eye for detail. Their logo design was exactly what we were looking for!" - Client Name</p>
-            </blockquote>
-        </div>
-    </section>
+  <!-- ABOUT -->
+  <section id="about"><div class="wrap">
+    <p class="eyebrow reveal">01 · About me</p>
+    <h2 class="reveal">Turning curiosity about AI into <span class="grad-text">practical, intelligent systems</span></h2>
+    <div class="about-grid">
+      <article class="glass about-card reveal">
+        <p>I’m an <b>MSc Artificial Intelligence student at the University of the West of Scotland (UWS)</b>, building towards a career as an AI/ML engineer in the UK technology sector.</p>
+        <p>My interests span <b>Machine Learning, Deep Learning and Generative AI</b> — from training classification and regression models on real data, to exploring how large language models and prompt engineering can create genuinely useful tools.</p>
+        <p>I’m developing my craft with <b>Python and the data science toolkit</b> — NumPy, Pandas and Matplotlib — through academic projects and independent learning. What motivates me most is using AI to solve <b>real-world problems</b> in ways that are practical, explainable and helpful to people.</p>
+        <ul class="focus-list">
+          <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 7"/></svg></span><span><b>Machine &amp; Deep Learning</b> — supervised learning, classification and regression</span></li>
+          <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 7"/></svg></span><span><b>Generative AI</b> — prompt engineering and intelligent assistants</span></li>
+          <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 7"/></svg></span><span><b>Continuous learning</b> — structured study, certifications and hands-on projects</span></li>
+        </ul>
+      </article>
+      <aside class="glass snapshot reveal" aria-label="Profile snapshot">
+        <h3>At a glance</h3>
+        <div class="snap-row"><span>Studying</span><b>MSc Artificial Intelligence</b></div>
+        <div class="snap-row"><span>University</span><b>University of the West of Scotland</b></div>
+        <div class="snap-row"><span>Location</span><b>Scotland, United Kingdom</b></div>
+        <div class="snap-row"><span>Interests</span><b>ML · Deep Learning · GenAI</b></div>
+        <div class="snap-row"><span>Core language</span><b>Python</b></div>
+        <a class="btn btn-ghost" href="#contact">Let’s talk
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m0 0-6-6m6 6-6 6"/></svg></a>
+      </aside>
+    </div>
+  </div></section>
 
-    <!-- Contact -->
-    <section id="contact">
-        <div class="container">
-            <h2>Contact Me</h2>
-            <form action="#" method="post">
-                <label for="name">Your Name:</label>
-                <input type="text" id="name" name="name" required>
-                <label for="email">Your Email:</label>
-                <input type="email" id="email" name="email" required>
-                <label for="message">Your Message:</label>
-                <textarea id="message" name="message" required></textarea>
-                <button type="submit">Send Message</button>
-            </form>
-            <p>You can also reach me at <a href="mailto:sakurtigopi@gmail.com">sakurtigopi@gmail.com</a> or follow me on <a href="https://www.linkedin.com/in/gopi-sakurthi">LinkedIn</a>.</p>
-        </div>
-    </section>
+  <!-- SKILLS -->
+  <section id="skills"><div class="wrap">
+    <p class="eyebrow reveal">02 · Technical skills</p>
+    <h2 class="reveal">The toolkit I’m <span class="grad-text">building with</span></h2>
+    <p class="sec-lede reveal">Skills I genuinely use in my studies and projects — growing steadily as I learn. Filter by area to explore.</p>
+    <div class="skill-filters reveal" role="group" aria-label="Filter skills by category">
+      <button class="filter-btn on" data-filter="all">All skills</button>
+      <button class="filter-btn" data-filter="programming">Programming</button>
+      <button class="filter-btn" data-filter="ml">Machine Learning</button>
+      <button class="filter-btn" data-filter="data">Data Science</button>
+      <button class="filter-btn" data-filter="ai">AI</button>
+      <button class="filter-btn" data-filter="tools">Tools</button>
+    </div>
+    <div class="skills-grid" id="skillsGrid"></div>
+  </div></section>
 
-    <!-- Sign-in Form -->
-    <section id="signin">
-        <div class="container">
-            <h2>Sign In</h2>
-            <form action="#" method="post">
-                <label for="username">Username:</label>
-                <input type="text" id="username" name="username" required>
-                <label for="password">Password:</label>
-                <input type="password" id="password" name="password" required>
-                <button type="submit">Sign In</button>
-            </form>
-        </div>
-    </section>
+  <!-- PROJECTS -->
+  <section id="projects"><div class="wrap">
+    <p class="eyebrow reveal">03 · Featured projects</p>
+    <h2 class="reveal">Projects exploring <span class="grad-text">AI in practice</span></h2>
+    <p class="sec-lede reveal">Academic and independent work where I apply machine learning and generative AI concepts to real problems. Open a project for the full picture.</p>
+    <div class="projects-grid" id="projectsGrid"></div>
+  </div></section>
 
-    <!-- Footer -->
-    <footer>
-        <div class="container">
-            <p>&copy; 2025 Gopi Sakurthi | All Rights Reserved</p>
-        </div>
-    </footer>
+  <!-- EDUCATION -->
+  <section id="education"><div class="wrap">
+    <p class="eyebrow reveal">04 · Education</p>
+    <h2 class="reveal">Academic <span class="grad-text">foundation</span></h2>
+    <div class="edu-grid">
+      <article class="glass edu-card reveal">
+        <span class="edu-badge">Postgraduate · MSc</span>
+        <h3>MSc Artificial Intelligence</h3>
+        <div class="uni">University of the West of Scotland (UWS)</div>
+        <p>Advanced study of artificial intelligence and machine learning, developing practical skills in model development, data science and innovative AI technologies — applied through academic projects and independent experimentation.</p>
+        <div class="edu-meta"><span>Scotland, United Kingdom</span><span>Machine Learning</span><span>Deep Learning</span><span>Generative AI</span></div>
+      </article>
+      <div class="certs" id="certifications">
+        <article class="glass cert reveal">
+          <div class="cert-seal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="m8.5 14-2 7 5.5-3 5.5 3-2-7M9.5 9l2 2 3.5-3.5"/></svg></div>
+          <div><h3>Generative AI</h3><div class="issuer">LinkedIn Learning</div>
+          <p>Professional certification covering generative AI concepts, capabilities and practical applications.</p></div>
+        </article>
+        <article class="glass cert reveal">
+          <div class="cert-seal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="m8.5 14-2 7 5.5-3 5.5 3-2-7M12 6v6M9.5 8.5h5"/></svg></div>
+          <div><h3>Freedom with AI</h3><div class="issuer">LinkedIn Learning</div>
+          <p>Professional certification exploring how to work effectively and creatively with AI tools.</p></div>
+        </article>
+      </div>
+    </div>
+  </div></section>
+
+  <!-- JOURNEY -->
+  <section id="journey"><div class="wrap">
+    <p class="eyebrow reveal">05 · Experience &amp; development</p>
+    <h2 class="reveal">Learning by <span class="grad-text">building</span></h2>
+    <p class="sec-lede reveal">My experience so far is rooted in academic projects, practical learning and independent development — the foundation I’m bringing to my first AI/ML role.</p>
+    <div class="timeline">
+      <div class="t-item reveal"><span class="when">Academic projects</span>
+        <h3>Applied machine learning at UWS</h3>
+        <p>Coursework and project work applying supervised learning — classification and regression — to real datasets, from speech emotion recognition to student performance prediction, using Python and the data science stack.</p></div>
+      <div class="t-item reveal"><span class="when">Practical learning</span>
+        <h3>Hands-on with modern AI tools</h3>
+        <p>Experimenting in Jupyter Notebook and Google Colab, versioning work on GitHub, and exploring generative AI and prompt engineering through structured courses and certifications on LinkedIn Learning.</p></div>
+      <div class="t-item reveal"><span class="when">Independent development</span>
+        <h3>Building beyond the classroom</h3>
+        <p>Designing concepts such as an AI chatbot assistant and this portfolio — practising how intelligent systems are scoped, built and presented to real users and employers.</p></div>
+      <div class="t-item reveal"><span class="when">Continuous improvement</span>
+        <h3>Always levelling up</h3>
+        <p>Committed to continuous technical development: deepening Python and data science skills, following advances in deep learning and generative AI, and preparing to contribute to a UK technology team.</p></div>
+    </div>
+  </div></section>
+
+  <!-- CONTACT -->
+  <section id="contact"><div class="wrap">
+    <p class="eyebrow reveal">06 · Contact</p>
+    <h2 class="reveal">Let’s build something <span class="grad-text">intelligent</span></h2>
+    <p class="sec-lede reveal">Recruiters, collaborators and fellow AI enthusiasts — I’d love to hear from you about graduate AI/ML opportunities and interesting problems.</p>
+    <div class="contact-grid">
+      <aside class="glass contact-info reveal">
+        <h3>Get in touch</h3>
+        <p>The fastest way to reach me is email or LinkedIn. I’m based in Scotland and open to opportunities across the UK.</p>
+        <a class="c-row" href="mailto:sakurtigopi@gmail.com">
+          <span class="c-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.5 7 8.5 6 8.5-6"/></svg></span>
+          <span><small>Email</small><b>sakurtigopi@gmail.com</b></span><span class="arrow">↗</span></a>
+        <a class="c-row" href="https://www.linkedin.com/in/gopi-sakurthi-a05999294" target="_blank" rel="noopener">
+          <span class="c-ico"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.56V9h3.56v11.45Z"/></svg></span>
+          <span><small>LinkedIn</small><b>Gopi Sakurthi</b></span><span class="arrow">↗</span></a>
+        <a class="c-row" href="https://github.com/Gopi-1122" target="_blank" rel="noopener">
+          <span class="c-ico"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5A11.5 11.5 0 0 0 .5 12a11.5 11.5 0 0 0 7.86 10.93c.58.1.79-.25.79-.56v-2.17c-3.2.7-3.87-1.54-3.87-1.54-.53-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.12 3.05.74.81 1.18 1.83 1.18 3.09 0 4.41-2.68 5.38-5.24 1.28.41.36.78 1.06.78 2.14v3.17c0 .31.2.67.8.56A11.5 11.5 0 0 0 23.5 12 11.5 11.5 0 0 0 12 .5Z"/></svg></span>
+          <span><small>GitHub</small><b>@Gopi-1122</b></span><span class="arrow">↗</span></a>
+        <button class="btn btn-ghost copy-btn" id="copyEmail" type="button">Copy my email address</button>
+      </aside>
+
+      <form class="glass contact-form reveal" id="contactForm" novalidate>
+        <div class="field"><label for="fName">Your name</label>
+          <input id="fName" name="name" type="text" autocomplete="name" placeholder="e.g. Alex Morgan"></div>
+        <div class="field"><label for="fEmail">Your email</label>
+          <input id="fEmail" name="email" type="email" autocomplete="email" placeholder="you@company.co.uk"></div>
+        <div class="field"><label for="fSubject">Subject</label>
+          <input id="fSubject" name="subject" type="text" placeholder="Graduate AI/ML opportunity"></div>
+        <div class="field"><label for="fMsg">Message</label>
+          <textarea id="fMsg" name="message" placeholder="Hi Gopi, I came across your portfolio and…"></textarea></div>
+        <p class="form-err" id="formErr" role="alert"></p>
+        <button class="btn btn-primary" type="submit">Send message
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 18-8-6 18-3.5-7.5L3 11Z"/></svg></button>
+        <p class="form-note">This opens your email app with the message addressed to me — nothing is sent until you press send there.</p>
+      </form>
+    </div>
+  </div></section>
+</main>
+
+<footer>
+  <div class="foot-in">
+    <div>
+      <div class="built">Designed &amp; Built by <span>Gopi Sakurthi</span></div>
+      <small>© <span id="year">2026</span> Gopi Sakurthi · MSc Artificial Intelligence, University of the West of Scotland</small>
+    </div>
+    <div class="foot-socials">
+      <a class="soc" href="https://www.linkedin.com/in/gopi-sakurthi-a05999294" target="_blank" rel="noopener" aria-label="LinkedIn">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.56V9h3.56v11.45Z"/></svg></a>
+      <a class="soc" href="https://github.com/Gopi-1122" target="_blank" rel="noopener" aria-label="GitHub">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5A11.5 11.5 0 0 0 .5 12a11.5 11.5 0 0 0 7.86 10.93c.58.1.79-.25.79-.56v-2.17c-3.2.7-3.87-1.54-3.87-1.54-.53-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.12 3.05.74.81 1.18 1.83 1.18 3.09 0 4.41-2.68 5.38-5.24 1.28.41.36.78 1.06.78 2.14v3.17c0 .31.2.67.8.56A11.5 11.5 0 0 0 23.5 12 11.5 11.5 0 0 0 12 .5Z"/></svg></a>
+      <a class="soc" href="mailto:sakurtigopi@gmail.com" aria-label="Email">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.5 7 8.5 6 8.5-6"/></svg></a>
+    </div>
+    <a class="to-top" href="#top">Back to top ↑</a>
+  </div>
+</footer>
+
+<div class="modal-back" id="modalBack" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal" id="modalBox"></div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+"use strict";
+var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+document.documentElement.classList.add("js");
+document.getElementById("year").textContent = new Date().getFullYear();
+
+/* ---------- data (easy to update) ---------- */
+var ICONS = {
+  code:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 8-4.5 4L8 16M16 8l4.5 4L16 16M13.5 5l-3 14"/></svg>',
+  brain:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="2.4"/><circle cx="18" cy="6" r="2.4"/><circle cx="12" cy="12" r="2.6"/><circle cx="6" cy="18" r="2.4"/><circle cx="18" cy="18" r="2.4"/><path d="M8 7.5 10 10M16 7.5 14 10M8 16.5 10 14M16 16.5 14 14M8.4 6h7.2M8.4 18h7.2"/></svg>',
+  chart:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg>',
+  spark:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.6L19.5 10l-5.6 1.9L12 17.5l-1.9-5.6L4.5 10l5.6-1.4L12 3ZM19 16.5l.8 2.2 2.2.8-2.2.8L19 22.5l-.8-2.2-2.2-.8 2.2-.8L19 16.5Z"/></svg>',
+  tool:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 6.5a4 4 0 0 1 5.6-3.7l-3 3 1.4 2.8 3-1.1a4 4 0 0 1-5 4.6L7 21.5a2.1 2.1 0 0 1-3-3l9.4-9.5a4 4 0 0 1 1.1-2.5Z"/></svg>',
+  gh:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5A11.5 11.5 0 0 0 .5 12a11.5 11.5 0 0 0 7.86 10.93c.58.1.79-.25.79-.56v-2.17c-3.2.7-3.87-1.54-3.87-1.54-.53-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.12 3.05.74.81 1.18 1.83 1.18 3.09 0 4.41-2.68 5.38-5.24 1.28.41.36.78 1.06.78 2.14v3.17c0 .31.2.67.8.56A11.5 11.5 0 0 0 23.5 12 11.5 11.5 0 0 0 12 .5Z"/></svg>'
+};
+
+var SKILLS = [
+  {cat:"programming", icon:"code", title:"Programming", w:"72%",
+   desc:"My core language for AI and data work — writing clean, readable code for models, analysis and automation.",
+   items:["Python"]},
+  {cat:"ml", icon:"brain", title:"Machine Learning", w:"78%",
+   desc:"Building and evaluating supervised models that learn patterns from labelled data and generalise to new examples.",
+   items:["Supervised Learning","Classification","Regression"]},
+  {cat:"data", icon:"chart", title:"Data Science", w:"80%",
+   desc:"Exploring, cleaning and visualising data to understand it properly before any model is trained.",
+   items:["NumPy","Pandas","Matplotlib"]},
+  {cat:"ai", icon:"spark", title:"Artificial Intelligence", w:"76%",
+   desc:"Applying modern AI — especially generative models — with thoughtful prompt design to build useful assistants and tools.",
+   items:["Artificial Intelligence","Generative AI","Prompt Engineering"]},
+  {cat:"tools", icon:"tool", title:"Tools & Platforms", w:"84%",
+   desc:"The everyday environment for experimentation, collaboration and sharing my work.",
+   items:["Jupyter Notebook","Google Colab","GitHub"]}
+];
+
+function thumb(kind){
+  var defs = '<defs><linearGradient id="g-'+kind+'" x1="0" y1="0" x2="1" y2="1">'
+    + '<stop offset="0" stop-color="#0b1b4d"/><stop offset=".55" stop-color="#1e1b6e"/><stop offset="1" stop-color="#3b1470"/></linearGradient>'
+    + '<linearGradient id="a-'+kind+'" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#38bdf8"/><stop offset="1" stop-color="#c084fc"/></linearGradient></defs>';
+  var bg = '<rect width="640" height="376" fill="url(#g-'+kind+')"/>'
+    + '<g fill="rgba(147,178,255,.35)">' + [70,150,240,360,470,560].map(function(x,i){
+        return '<circle cx="'+x+'" cy="'+(46+(i%3)*26)+'" r="2.2"/><circle cx="'+(x-30)+'" cy="'+(320-(i%2)*30)+'" r="1.8"/>';}).join("") + '</g>';
+  if(kind==="speech"){
+    var bars="", hs=[38,72,118,170,226,262,210,150,96,58,88,140,196,238,184,122,74,44,66,104,80,48];
+    hs.forEach(function(h,i){ var x=54+i*25;
+      bars+='<rect x="'+x+'" y="'+(188-h/2)+'" width="13" height="'+h+'" rx="6.5" fill="url(#a-speech)" opacity="'+(0.55+ (i%5)*0.1)+'"/>'; });
+    return '<svg viewBox="0 0 640 376" role="img" aria-label="Audio waveform illustration">'+defs+bg+bars
+      + '<circle cx="320" cy="188" r="118" fill="none" stroke="rgba(192,132,252,.35)" stroke-width="1.6" stroke-dasharray="5 8"/></svg>';
+  }
+  if(kind==="student"){
+    var pts="70,300 150,262 225,276 300,214 375,228 450,158 545,96";
+    var dots=pts.split(" ").map(function(p){var c=p.split(",");return '<circle cx="'+c[0]+'" cy="'+c[1]+'" r="8" fill="#0a1230" stroke="#38bdf8" stroke-width="3.5"/>';}).join("");
+    var bars2=[90,130,110,168,150,205,238].map(function(h,i){
+      return '<rect x="'+(72+i*76)+'" y="'+(322-h)+'" width="40" height="'+h+'" rx="8" fill="rgba(99,102,241,.34)"/>';}).join("");
+    return '<svg viewBox="0 0 640 376" role="img" aria-label="Rising performance chart illustration">'+defs+bg+bars2
+      + '<polyline points="'+pts+'" fill="none" stroke="url(#a-student)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>'+dots
+      + '<path d="M520 74l30 14-28 18 4-17-15-7 9-8Z" fill="#c084fc"/></svg>';
+  }
+  return '<svg viewBox="0 0 640 376" role="img" aria-label="AI chatbot conversation illustration">'+defs+bg
+    + '<rect x="86" y="66" width="300" height="74" rx="22" fill="rgba(15,23,52,.88)" stroke="rgba(147,178,255,.45)"/>'
+    + '<rect x="116" y="94" width="196" height="12" rx="6" fill="#7dd3fc" opacity=".85"/><rect x="116" y="114" width="128" height="12" rx="6" fill="#a7b4d4" opacity=".7"/>'
+    + '<rect x="252" y="168" width="304" height="88" rx="22" fill="url(#a-chat)" opacity=".92"/>'
+    + '<rect x="284" y="196" width="220" height="12" rx="6" fill="#ffffff" opacity=".95"/><rect x="284" y="218" width="158" height="12" rx="6" fill="#ffffff" opacity=".75"/>'
+    + '<rect x="86" y="282" width="212" height="56" rx="19" fill="rgba(15,23,52,.88)" stroke="rgba(147,178,255,.45)"/>'
+    + '<circle cx="124" cy="310" r="7" fill="#38bdf8"/><circle cx="150" cy="310" r="7" fill="#818cf8"/><circle cx="176" cy="310" r="7" fill="#c084fc"/>'
+    + '<path d="M512 52l4.5 13 13 4.5-13 4.5L512 87l-4.5-13-13-4.5 13-4.5L512 52Z" fill="#e9d5ff"/></svg>';
+}
+
+var PROJECTS = [
+  {kind:"speech", status:"ML exploration", title:"Speech Emotion Detection System",
+   short:"A machine learning project exploring emotion classification from speech and audio features.",
+   overview:"This project explores how machine learning can recognise emotion in human speech. Audio recordings are transformed into measurable features, and a classification model learns to map those features to emotion categories — a foundation for more empathetic voice interfaces and accessibility tools.",
+   tech:["Python","Machine Learning","Classification","Audio Features"],
+   features:["Extracts features from speech / audio signals","Trains a supervised classification model on labelled emotion data","Explores how acoustic patterns relate to perceived emotion","Built and experimented with in notebook environments"]},
+  {kind:"student", status:"ML exploration", title:"Student Performance Prediction",
+   short:"An ML-based project exploring student performance prediction using academic data.",
+   overview:"This project explores predicting student performance from academic data. By analysing patterns in study-related attributes with regression and classification techniques, it investigates how early signals might help educators identify students who could benefit from extra support.",
+   tech:["Python","Pandas","NumPy","Matplotlib","Regression"],
+   features:["Cleans and explores academic datasets with Pandas","Visualises performance patterns with Matplotlib","Applies regression / classification models for prediction","Focuses on insights that could support earlier intervention"]},
+  {kind:"chat", status:"AI concept", title:"AI Chatbot",
+   short:"An AI-powered chatbot concept designed to provide intelligent responses to user queries.",
+   overview:"A concept for an intelligent conversational assistant that answers user queries naturally and helpfully. The design explores generative AI and prompt engineering — shaping the assistant's knowledge, tone and responses so conversations feel useful rather than robotic.",
+   tech:["Generative AI","Prompt Engineering","Python"],
+   features:["Conversational interface for natural user queries","Prompt design to guide tone, accuracy and helpfulness","Explores generative AI for intelligent responses","Designed with real user questions in mind"]}
+];
+
+/* ---------- render skills ---------- */
+var skillsGrid = document.getElementById("skillsGrid");
+skillsGrid.innerHTML = SKILLS.map(function(s){
+  return '<article class="glass skill-card reveal in" data-cat="'+s.cat+'">'
+    + '<div class="skill-ico">'+ICONS[s.icon]+'</div><h3>'+s.title+'</h3><p>'+s.desc+'</p>'
+    + '<div class="tags">'+s.items.map(function(i){return '<span class="tag">'+i+'</span>';}).join("")+'</div>'
+    + '</article>';
+}).join("");
+
+document.querySelectorAll(".filter-btn").forEach(function(btn){
+  btn.addEventListener("click", function(){
+    document.querySelectorAll(".filter-btn").forEach(function(b){b.classList.remove("on");});
+    btn.classList.add("on");
+    var f = btn.getAttribute("data-filter");
+    document.querySelectorAll(".skill-card").forEach(function(card){
+      card.classList.toggle("hide", f!=="all" && card.getAttribute("data-cat")!==f);
+    });
+  });
+});
+
+/* ---------- render projects ---------- */
+var grid = document.getElementById("projectsGrid");
+grid.innerHTML = PROJECTS.map(function(p,i){
+  return '<article class="glass project reveal"><div class="thumb">'+thumb(p.kind)
+    + '<span class="status">'+p.status+'</span></div><div class="project-body"><h3>'+p.title+'</h3><p>'+p.short+'</p>'
+    + '<div class="tags">'+p.tech.map(function(t){return '<span class="tag">'+t+'</span>';}).join("")+'</div>'
+    + '<div class="project-actions"><button class="btn btn-primary btn-sm" data-project="'+i+'">View Details</button>'
+    + '<a class="btn btn-ghost btn-sm" href="https://github.com/Gopi-1122" target="_blank" rel="noopener" aria-label="Gopi Sakurthi on GitHub">'+ICONS.gh+' GitHub</a>'
+    + '</div></div></article>';
+}).join("");
+
+/* ---------- modal ---------- */
+var back = document.getElementById("modalBack"), box = document.getElementById("modalBox"), lastFocus = null;
+function openProject(i){
+  var p = PROJECTS[i]; lastFocus = document.activeElement;
+  box.innerHTML = '<button class="modal-close" id="modalClose" aria-label="Close project details">✕</button>'
+    + '<div class="thumb">'+thumb(p.kind)+'<span class="status">'+p.status+'</span></div>'
+    + '<h3 id="modalTitle">'+p.title+'</h3><p>'+p.overview+'</p>'
+    + '<h4>Key features</h4><ul>'+p.features.map(function(f){return '<li>'+f+'</li>';}).join("")+'</ul>'
+    + '<h4>Technologies used</h4><div class="tags">'+p.tech.map(function(t){return '<span class="tag">'+t+'</span>';}).join("")+'</div>'
+    + '<div class="modal-actions"><a class="btn btn-primary" href="https://github.com/Gopi-1122" target="_blank" rel="noopener">'+ICONS.gh+' View on GitHub</a>'
+    + '<a class="btn btn-ghost" href="#contact" id="modalContact">Ask me about this project</a></div>';
+  back.classList.add("open"); document.body.style.overflow = "hidden";
+  document.getElementById("modalClose").addEventListener("click", closeModal);
+  document.getElementById("modalContact").addEventListener("click", closeModal);
+  document.getElementById("modalClose").focus();
+}
+function closeModal(){
+  back.classList.remove("open"); document.body.style.overflow = "";
+  if(lastFocus) lastFocus.focus();
+}
+grid.addEventListener("click", function(e){
+  var b = e.target.closest("[data-project]");
+  if(b) openProject(parseInt(b.getAttribute("data-project"),10));
+});
+back.addEventListener("click", function(e){ if(e.target===back) closeModal(); });
+document.addEventListener("keydown", function(e){ if(e.key==="Escape" && back.classList.contains("open")) closeModal(); });
+
+/* ---------- mobile menu ---------- */
+var menuBtn = document.getElementById("menuBtn"), mobileMenu = document.getElementById("mobileMenu");
+menuBtn.addEventListener("click", function(){
+  var open = mobileMenu.classList.toggle("open");
+  menuBtn.setAttribute("aria-expanded", open); menuBtn.textContent = open ? "✕" : "☰";
+  menuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+});
+mobileMenu.addEventListener("click", function(e){
+  if(e.target.tagName==="A"){ mobileMenu.classList.remove("open"); menuBtn.textContent="☰"; menuBtn.setAttribute("aria-expanded","false"); menuBtn.setAttribute("aria-label","Open menu"); }
+});
+
+/* ---------- scroll reveal + active nav ---------- */
+var io = new IntersectionObserver(function(entries){
+  entries.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add("in"); io.unobserve(en.target); } });
+},{threshold:.12});
+document.querySelectorAll(".reveal").forEach(function(el){ io.observe(el); });
+setTimeout(function(){ document.querySelectorAll(".reveal").forEach(function(el){ el.classList.add("in"); }); }, 1600);
+
+var navLinks = document.querySelectorAll("nav.links a");
+var secIO = new IntersectionObserver(function(entries){
+  entries.forEach(function(en){
+    if(en.isIntersecting){
+      navLinks.forEach(function(a){ a.classList.toggle("active", a.getAttribute("href")==="#"+en.target.id); });
+    }
+  });
+},{rootMargin:"-40% 0px -55% 0px"});
+["about","skills","projects","education","journey"].forEach(function(id){
+  var el=document.getElementById(id); if(el) secIO.observe(el);
+});
+
+/* ---------- typing roles ---------- */
+var roles = ["Artificial Intelligence Enthusiast","Machine Learning Explorer","Generative AI Builder","Data Science Learner"];
+var typed = document.getElementById("typed");
+if(!reduced){
+  var ri=0, ci=roles[0].length, deleting=true;
+  (function tick(){
+    var word = roles[ri];
+    typed.textContent = word.slice(0,ci);
+    var delay = deleting ? 34 : 62;
+    if(deleting && ci===0){ deleting=false; ri=(ri+1)%roles.length; delay=380; }
+    else if(!deleting && ci===roles[ri].length){ deleting=true; delay=2100; }
+    else ci += deleting ? -1 : 1;
+    setTimeout(tick, delay);
+  })();
+}
+
+/* ---------- neural network canvas ---------- */
+var canvas = document.getElementById("net"), ctx = canvas.getContext("2d"), pts=[], W=0,H=0, mouse={x:-999,y:-999};
+function sizeCanvas(){
+  var hero = canvas.parentElement;
+  W = canvas.width = hero.offsetWidth; H = canvas.height = hero.offsetHeight;
+  var n = Math.min(72, Math.max(30, Math.floor(W/18)));
+  pts = [];
+  for(var i=0;i<n;i++) pts.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35,r:Math.random()*1.8+1});
+}
+function drawNet(){
+  ctx.clearRect(0,0,W,H);
+  for(var i=0;i<pts.length;i++){
+    var p=pts[i];
+    p.x+=p.vx; p.y+=p.vy;
+    if(p.x<0||p.x>W)p.vx*=-1; if(p.y<0||p.y>H)p.vy*=-1;
+    for(var j=i+1;j<pts.length;j++){
+      var q=pts[j], dx=p.x-q.x, dy=p.y-q.y, d=dx*dx+dy*dy;
+      if(d<150*150){
+        ctx.strokeStyle="rgba(99,140,248,"+(0.20*(1-d/22500))+")"; ctx.lineWidth=1;
+        ctx.beginPath(); ctx.moveTo(p.x,p.y); ctx.lineTo(q.x,q.y); ctx.stroke();
+      }
+    }
+    var mdx=p.x-mouse.x, mdy=p.y-mouse.y, md=mdx*mdx+mdy*mdy;
+    if(md<190*190){
+      ctx.strokeStyle="rgba(192,132,252,"+(0.4*(1-md/36100))+")";
+      ctx.beginPath(); ctx.moveTo(p.x,p.y); ctx.lineTo(mouse.x,mouse.y); ctx.stroke();
+    }
+    ctx.fillStyle="rgba(147,197,253,.85)";
+    ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,Math.PI*2); ctx.fill();
+  }
+  if(!reduced) requestAnimationFrame(drawNet);
+}
+sizeCanvas(); drawNet();
+window.addEventListener("resize", function(){ sizeCanvas(); if(reduced) drawNet(); });
+canvas.parentElement.addEventListener("pointermove", function(e){
+  var r=canvas.getBoundingClientRect(); mouse.x=e.clientX-r.left; mouse.y=e.clientY-r.top;
+});
+canvas.parentElement.addEventListener("pointerleave", function(){ mouse.x=-999; mouse.y=-999; });
+
+/* ---------- toast, copy, form ---------- */
+var toast = document.getElementById("toast"), toastTimer;
+function showToast(msg){
+  toast.textContent = msg; toast.classList.add("show");
+  clearTimeout(toastTimer); toastTimer=setTimeout(function(){toast.classList.remove("show");},3400);
+}
+document.getElementById("copyEmail").addEventListener("click", function(){
+  var email="sakurtigopi@gmail.com";
+  function done(){ showToast("Email copied: "+email); }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(email).then(done, function(){ showToast(email); });
+  } else showToast(email);
+});
+
+document.getElementById("contactForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  var name=document.getElementById("fName").value.trim(),
+      email=document.getElementById("fEmail").value.trim(),
+      subject=document.getElementById("fSubject").value.trim()||"Hello from your portfolio",
+      msg=document.getElementById("fMsg").value.trim(),
+      err=document.getElementById("formErr");
+  if(!name || !msg || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){
+    err.textContent="Please add your name, a valid email and a message so I can reply.";
+    err.classList.add("show"); return;
+  }
+  err.classList.remove("show");
+  var body = msg+"\n\n— "+name+" ("+email+")";
+  var a=document.createElement("a");
+  a.href="mailto:sakurtigopi@gmail.com?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(body);
+  document.body.appendChild(a); a.click(); a.remove();
+  showToast("Opening your email app — press send there to deliver your message.");
+});
+})();
+</script>
 </body>
 </html>
