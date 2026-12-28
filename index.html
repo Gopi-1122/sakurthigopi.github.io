@@ -699,14 +699,14 @@ var PROJECTS = [
    overview:"Good food is thrown away while people go hungry. EcoSave AI forecasts demand so less surplus is created, detects surplus when it happens, and matches it to donation routes — always through a food-safety gate. It is a demo built on clearly labelled synthetic data, not yet validated on real-world operations.",
    approach:["Gradient Boosting demand-forecasting model","Surplus detection against predicted demand","Donation matching gated by food-safety rules — unsafe food is never recommended for redistribution","Published as a live, interactive demo"],
    result:"MAE 11.44 · MAPE 11.6%", resultNote:"Gradient Boosting performance on a synthetic hold-out set. Synthetic-data demo/MVP — not production, and not presented as real-world outcomes.",
-   demo:"https://gopi-1122.github.io/sakurthigopi.github.io/ecosave-ai/"},
+   demo:"https://gopi-1122.github.io/sakurthigopi.github.io/ecosave-ai/",repo:GH+"/sakurthigopi.github.io/tree/main/ecosave-ai"},
   {kind:"sdss", status:"Measured result", title:"SDSS Astronomical Classification",
    metric:"0.9512", metricLabel:"XGBoost accuracy",
    short:"Classifying stars, galaxies and quasars from Sloan Digital Sky Survey data with XGBoost — reaching 0.9512 accuracy.",
    tech:["Python","XGBoost","Pandas","Classification"],
    overview:"Astronomers cannot inspect every object in the sky by hand. Using Sloan Digital Sky Survey (SDSS) observations, this project trains an XGBoost classifier to distinguish stars, galaxies and quasars from their measured properties.",
    approach:["Cleaned and explored SDSS survey data with Pandas","Engineered features from photometric measurements","Trained an XGBoost gradient-boosted classifier","Validated accuracy on held-out observations"],
-   result:"0.9512 accuracy", resultNote:"XGBoost classification accuracy across stars, galaxies and quasars in SDSS data."},
+   result:"0.9512 accuracy", resultNote:"XGBoost classification accuracy across stars, galaxies and quasars in SDSS data.",repo:"https://github.com/Gopi-1122/SDSS-Astronomical-Classification"},
   {kind:"student", status:"ML project", title:"Student Performance Prediction",
    metric:"Early", metricLabel:"Intervention insight",
    short:"Predicting student performance from academic data, exploring how early signals could help educators support students sooner.",
@@ -740,9 +740,9 @@ document.getElementById("projectsGrid").innerHTML = PROJECTS.map(function(p,i){
     + '<div class="tags">'+p.tech.map(function(t){return '<span class="tag">'+t+'</span>';}).join("")+'</div>'
     + '<div class="project-actions">'
     + '<button class="btn btn-gold btn-sm" type="button" data-case="'+i+'">Case study</button>'
-    + (p.demo
+    +'<a  class="btn  btn-ghost  btn-sm"  href="'+(p.repo||GH)+'"  target="_blank">Code</a>'+ (p.demo
         ? '<a class="btn btn-ghost btn-sm" href="'+p.demo+'" target="_blank" rel="noopener">Live demo '+ICONS.ext+'</a>'
-        : '<a class="btn btn-ghost btn-sm" href="'+GH+'" target="_blank" rel="noopener">'+ICONS.gh+' GitHub</a>')
+        :'')
     + '</div></div></article>';
 }).join("");
 
