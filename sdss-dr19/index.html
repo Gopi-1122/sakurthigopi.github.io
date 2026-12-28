@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SDSS DR19 Astronomical Classification — Gopi Sakurthi</title>
+<meta name="description" content="Classifying stars, galaxies and quasars in Sloan Digital Sky Survey Data Release 19 with XGBoost: 95.12% accuracy on 257,687 records.">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#070b18;color:#e8ecf8;line-height:1.6}
+a{color:#8ab4ff}.wrap{max-width:980px;margin:auto;padding:28px 20px 70px}
+.hero{padding:56px 0 26px}.eyebrow{color:#f5c542;letter-spacing:.14em;text-transform:uppercase;font-size:.8rem;font-weight:700}
+h1{font-size:clamp(2rem,6vw,3.4rem);line-height:1.1;margin:.35em 0}.sub{color:#b9c2dc;font-size:1.12rem;max-width:760px}
+.btn{display:inline-block;margin:8px 8px 0 0;padding:10px 18px;border-radius:999px;border:1px solid #3a4670;color:#fff;text-decoration:none;font-weight:650}
+.btn.gold{background:#f5c542;color:#161006;border-color:#f5c542}.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin:28px 0}
+.stat,.card{background:#101831;border:1px solid #26325c;border-radius:16px;padding:20px}.stat b{display:block;font-size:1.9rem;color:#f5c542}.stat span{color:#b9c2dc}
+h2{margin:42px 0 12px;font-size:1.7rem}h3{margin-top:0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.step b{color:#f5c542}table{width:100%;border-collapse:collapse}td,th{padding:10px;border-bottom:1px solid #26325c;text-align:left}
+pre{background:#050812;border:1px solid #26325c;border-radius:12px;padding:16px;overflow:auto;color:#c9e7c9}
+label{display:block;margin:14px 0 4px;color:#b9c2dc}input[type=range]{width:100%}output{color:#f5c542;font-weight:700}
+.bar{height:14px;background:#26325c;border-radius:99px;overflow:hidden;margin:4px 0 12px}.bar i{display:block;height:100%;background:#f5c542;width:0;transition:width .3s}
+#verdict{font-size:1.45rem;font-weight:800;color:#f5c542}.note{color:#93a0c2;font-size:.94rem}.preset{cursor:pointer;background:#18234a}
+</style>
+</head>
+<body><main class="wrap">
+<section class="hero">
+<p class="eyebrow">Machine learning · Astronomy · SDSS DR19</p>
+<h1>Star, galaxy or quasar?</h1>
+<p class="sub">Classifying astronomical objects in the Sloan Digital Sky Survey Data Release 19 (SDSS DR19) from photometry, colours, redshift and proper motion — comparing classical models and gradient boosting under stratified cross-validation.</p>
+<a class="btn gold" href="#demo">Try the sample classifier</a>
+<a class="btn" href="https://github.com/Gopi-1122/sdssdr19" target="_blank" rel="noopener">View code on GitHub</a>
+<a class="btn" href="../">Back to portfolio</a>
+</section>
+<section class="stats">
+<div class="stat"><b>95.12%</b><span>test accuracy (XGBoost)</span></div>
+<div class="stat"><b>257,687</b><span>records in the dataset</span></div>
+<div class="stat"><b>0.9295</b><span>macro F1 score</span></div>
+<div class="stat"><b>19</b><span>predictor features</span></div>
+</section>
+<h2>How it works</h2>
+<div class="grid">
+<div class="card step"><h3><b>1.</b> Clean the survey data</h3><p>Load the SDSS DR19 catalogue (257,687 records), handle missing and sentinel values, and remove 22,315 duplicate rows so identical objects cannot leak between training and test sets.</p></div>
+<div class="card step"><h3><b>2.</b> Engineer features</h3><p>Build 19 predictors from the u, g, r, i and z band magnitudes, colour indices such as u−g, g−r, r−i and i−z, redshift and proper motion. Colours separate hot blue quasars from redder galaxies; proper motion helps identify nearby stars.</p></div>
+<div class="card step"><h3><b>3.</b> Validate honestly</h3><p>Split with stratification so star, galaxy and quasar proportions are preserved, then compare Logistic Regression, Random Forest, Extra Trees, LightGBM and XGBoost with stratified cross-validation.</p></div>
+<div class="card step"><h3><b>4.</b> Pick and stress-test the winner</h3><p>XGBoost won. A robustness check removing proper-motion features changed macro F1 by only −0.0021, showing the model is not leaning on a single fragile signal.</p></div>
+</div>
+<h2>Results</h2>
+<div class="card"><table>
+<tr><th>Metric</th><th>Score</th></tr>
+<tr><td>Test accuracy</td><td><strong>95.12%</strong></td></tr>
+<tr><td>Macro F1</td><td>0.9295</td></tr>
+<tr><td>Cross-validation macro F1</td><td>0.9304</td></tr>
+<tr><td>Records</td><td>257,687</td></tr>
+<tr><td>Duplicates removed</td><td>22,315</td></tr>
+<tr><td>Best model</td><td>XGBoost</td></tr>
+</table></div>
+<h2 id="demo">Interactive sample classifier</h2>
+<p class="note">Move the sliders or load a preset. This in-browser demo is a small, transparent rule-based illustration of the same signals the real model uses (redshift, colours, proper motion) — it is not the trained XGBoost model, which lives in the code repository.</p>
+<div>
+<button class="btn preset" onclick="preset('star')">Preset: star</button>
+<button class="btn preset" onclick="preset('galaxy')">Preset: galaxy</button>
+<button class="btn preset" onclick="preset('quasar')">Preset: quasar</button>
+</div>
+<div class="grid" style="margin-top:16px">
+<div class="card">
+<label>Redshift z <output id="oz"></output></label><input id="z" type="range" min="-0.01" max="3" step="0.01" value="0.12">
+<label>Colour u−g <output id="oug"></output></label><input id="ug" type="range" min="-0.5" max="3" step="0.01" value="1.45">
+<label>Colour g−r <output id="ogr"></output></label><input id="gr" type="range" min="-0.5" max="2" step="0.01" value="0.75">
+<label>Colour r−i <output id="ori"></output></label><input id="ri" type="range" min="-0.5" max="1.5" step="0.01" value="0.35">
+<label>Colour i−z <output id="oiz"></output></label><input id="iz" type="range" min="-0.5" max="1" step="0.01" value="0.15">
+<label>Proper motion (mas/yr) <output id="opm"></output></label><input id="pm" type="range" min="0" max="50" step="0.5" value="1">
+</div>
+<div class="card">
+<p class="note" style="margin-top:0">Predicted class</p><p id="verdict">Galaxy</p>
+<p>Star <output id="ps"></output></p><div class="bar"><i id="bs"></i></div>
+<p>Galaxy <output id="pg"></output></p><div class="bar"><i id="bg"></i></div>
+<p>Quasar <output id="pq"></output></p><div class="bar"><i id="bq"></i></div>
+<p class="note" id="why"></p>
+</div></div>
+<h2>Code</h2>
+<p>The full notebook, with data cleaning, feature engineering, model comparison and evaluation, is in the repository: <a href="https://github.com/Gopi-1122/sdssdr19" target="_blank" rel="noopener">github.com/Gopi-1122/sdssdr19</a>. Simplified sketch of the modelling step:</p>
+<pre>from sklearn.model_selection import StratifiedKFold, cross_val_score
+from xgboost import XGBClassifier
+
+features = ["u", "g", "r", "i", "z", "u_g", "g_r", "r_i", "i_z",
+            "redshift", "pm_ra", "pm_dec"]  # 19 predictors in full
+model = XGBClassifier(n_estimators=600, max_depth=8,
+                      learning_rate=0.05, subsample=0.9)
+cv = StratifiedKFold(n_splits=5, shuffle=True, random_state=42)
+scores = cross_val_score(model, X, y, cv=cv, scoring="f1_macro")
+# CV macro F1 = 0.9304 | Test accuracy = 95.12%</pre>
+<p class="note">Built by Gopi Sakurthi with Python, pandas, NumPy, scikit-learn, XGBoost and LightGBM. Data: Sloan Digital Sky Survey, Data Release 19.</p>
+</main>
+<script>
+var ids=["z","ug","gr","ri","iz","pm"];
+function gauss(x,mu,s){return Math.exp(-((x-mu)*(x-mu))/(2*s*s));}
+function classify(){
+ var v={};ids.forEach(function(id){v[id]=parseFloat(document.getElementById(id).value);document.getElementById("o"+id).textContent=v[id].toFixed(2);});
+ var star=2.2*gauss(v.z,0,0.03)+Math.min(v.pm,30)/18+0.8*gauss(v.gr,0.45,0.45)+0.5*gauss(v.ug,1.1,0.7);
+ var gal=2.0*gauss(v.z,0.18,0.22)+1.1*gauss(v.gr,0.75,0.28)+0.8*gauss(v.ug,1.55,0.5)+0.4*gauss(v.ri,0.35,0.25)-Math.min(v.pm,30)/25;
+ var qua=2.1*gauss(v.z,1.5,0.85)+1.2*gauss(v.ug,0.25,0.4)+0.7*gauss(v.gr,0.15,0.35)-Math.min(v.pm,30)/25;
+ var m=Math.max(star,gal,qua),e=[Math.exp(star-m),Math.exp(gal-m),Math.exp(qua-m)],t=e[0]+e[1]+e[2];
+ var p=e.map(function(x){return x/t;}),names=["Star","Galaxy","Quasar"],k=p.indexOf(Math.max.apply(null,p));
+ document.getElementById("verdict").textContent=names[k]+" ("+Math.round(p[k]*100)+"%)";
+ ["s","g","q"].forEach(function(s,i){document.getElementById("p"+s).textContent=Math.round(p[i]*100)+"%";document.getElementById("b"+s).style.width=(p[i]*100)+"%";});
+ document.getElementById("why").textContent=v.z>0.7?"High redshift and blue u−g colour are classic quasar signatures.":(v.pm>8||Math.abs(v.z)<0.01?"Near-zero redshift with measurable proper motion points to a star in our own galaxy.":"Moderate redshift with redder g−r colour is typical of a galaxy.");
+}
+function preset(kind){
+ var sets={star:{z:0,ug:1.05,gr:0.45,ri:0.18,iz:0.05,pm:18},galaxy:{z:0.12,ug:1.45,gr:0.75,ri:0.35,iz:0.15,pm:1},quasar:{z:1.6,ug:0.22,gr:0.12,ri:0.08,iz:0.02,pm:0.5}};
+ ids.forEach(function(id){document.getElementById(id).value=sets[kind][id];});classify();
+}
+ids.forEach(function(id){document.getElementById(id).addEventListener("input",classify);});
+classify();
+</script>
+</body>
+</html>
