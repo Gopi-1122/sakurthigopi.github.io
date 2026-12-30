@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SQL + Power BI Dashboard Proof (Synthetic) | Gopi Sakurthi</title>
+<style>
+body{font-family:system-ui,Arial,sans-serif;background:#050505;color:#eee;margin:0;padding:24px;line-height:1.55}
+main{max-width:900px;margin:auto}h1{color:#d4af37;font-size:1.7rem}a{color:#6db3f2}
+.card{background:#141414;border:1px solid #333;border-radius:12px;padding:18px;margin:16px 0}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
+.kpi{background:#0b0b0b;border:1px solid #333;border-radius:10px;padding:14px}.kpi b{font-size:1.4rem;color:#d4af37;display:block}
+.bar{height:18px;background:#d4af37;border-radius:4px;margin:4px 0 10px}.small{color:#aaa;font-size:.92rem}
+pre{background:#0b0b0b;padding:14px;border-radius:8px;overflow:auto;font-size:.86rem}
+table{border-collapse:collapse}td,th{border:1px solid #444;padding:6px 10px;text-align:left}
+</style></head><body><main>
+<p><a href="../">← Portfolio</a></p>
+<h1>SQL + Power BI Dashboard Proof</h1>
+<p><b>Synthetic practice data</b> — 600 invented orders created to practise
+technique. These are <b>not</b> real business or employer results.
+Skill level claimed: <b>basic / project</b>.</p>
+<div class="kpis">
+<div class="kpi"><b>600</b>Orders (synthetic)</div>
+<div class="kpi"><b>£246,377.85</b>Revenue (synthetic)</div>
+<div class="kpi"><b>£410.63</b>Average order value</div>
+<div class="kpi"><b>9.33%</b>Return rate</div>
+</div>
+<div class="card"><h2>Revenue by region (synthetic)</h2>
+Hamilton — £53,427.39<div class="bar" style="width:100%"></div>
+Paisley — £51,400.07<div class="bar" style="width:96%"></div>
+Edinburgh — £50,254.45<div class="bar" style="width:94%"></div>
+Motherwell — £48,840.79<div class="bar" style="width:91%"></div>
+Glasgow — £42,455.15<div class="bar" style="width:79%"></div>
+<p class="small">Computed by SQL <code>GROUP BY region</code> and verified
+against the dashboard KPI file (see verification below).</p></div>
+<div class="card"><h2>SQL used (10 runnable queries)</h2>
+<p class="small">Joins, CTEs, window functions (LAG, RANK, share-of-total),
+CASE bucketing, aggregation. Full set runs in SQLite against the CSV;
+results are generated, not typed by hand.</p>
+<pre>-- Month-on-month revenue change (CTE + window)
+WITH monthly AS (
+  SELECT month, SUM(revenue) AS revenue FROM sales GROUP BY month
+)
+SELECT month,
+       ROUND(revenue, 2) AS revenue_gbp,
+       ROUND(revenue - LAG(revenue) OVER (ORDER BY month), 2)
+         AS change_vs_prev_month
+FROM monthly ORDER BY month;</pre>
+<pre>-- Rank regions by revenue with share of total
+SELECT region,
+       ROUND(SUM(revenue), 2) AS revenue_gbp,
+       RANK() OVER (ORDER BY SUM(revenue) DESC) AS revenue_rank,
+       ROUND(100.0 * SUM(revenue) / SUM(SUM(revenue)) OVER (), 1)
+         AS pct_of_total
+FROM sales GROUP BY region ORDER BY revenue_rank;</pre></div>
+<div class="card"><h2>Power BI build (basic/project)</h2>
+<p class="small">Power Query cleaning → DAX measures → KPI cards, line/bar
+charts and slicers. I have not maintained commercial Power BI dashboards;
+this is a practice build on synthetic data.</p>
+<pre>Total Revenue = SUM(Sales[revenue])
+Orders        = COUNTROWS(Sales)
+AOV           = DIVIDE([Total Revenue], [Orders])
+Return Rate   = DIVIDE(SUM(Sales[returned]), [Orders])</pre></div>
+<div class="card"><h2>Verification</h2>
+<p class="small">Re-run 30 Dec 2026: 10/10 SQL queries executed in SQLite;
+KPI check passed — 600 orders, £246,377.85 revenue, £410.63 AOV, 9.33%
+return rate, matching the dashboard KPI summary exactly.</p></div>
+</main></body></html>

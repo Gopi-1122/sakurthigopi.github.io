@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RAG Document Chatbot — Live Demo | Gopi Sakurthi</title>
+<style>
+body{font-family:system-ui,Arial,sans-serif;background:#050505;color:#eee;margin:0;padding:24px;line-height:1.55}
+main{max-width:820px;margin:auto}h1{color:#d4af37;font-size:1.7rem}a{color:#6db3f2}
+.card{background:#141414;border:1px solid #333;border-radius:12px;padding:18px;margin:16px 0}
+input{width:72%;padding:11px;border-radius:8px;border:1px solid #444;background:#0b0b0b;color:#eee}
+button{padding:11px 18px;border:0;border-radius:8px;background:#d4af37;color:#111;font-weight:700;cursor:pointer}
+.chip{display:inline-block;margin:4px;padding:6px 10px;border:1px solid #555;border-radius:999px;cursor:pointer;font-size:.88rem}
+#out{white-space:pre-wrap}.cite{color:#d4af37;font-size:.9rem}.small{color:#aaa;font-size:.92rem}
+</style></head><body><main>
+<p><a href="../">← Portfolio</a></p>
+<h1>RAG Document Chatbot — Live Demo</h1>
+<p>Ask about my projects. Answers are <b>extractive</b>: retrieved from the sample
+documents below and shown with <b>[source] citations</b>. If the documents do not
+contain the answer, it <b>refuses</b> instead of inventing one.</p>
+<div class="card">
+<input id="q" placeholder="e.g. What accuracy did SDSS XGBoost reach?" aria-label="Question">
+<button onclick="ask()">Ask</button>
+<div id="chips"></div>
+<div id="out" style="margin-top:14px"></div>
+</div>
+<div class="card"><h2>How it works — honest scope</h2>
+<p class="small">This browser demo is a simplified JavaScript port using TF-IDF
+retrieval over a small sample corpus of my own project facts (6 short documents).
+The full Python version (FastAPI + Docker) uses hybrid TF-IDF + hashed-embedding
+retrieval. No LLM is called here and no data leaves your browser. This is a
+demo, not a hosted production service.</p>
+<p class="small"><b>Verified locally (Python version, re-checked 30 Dec 2026):</b>
+8/8 unit tests pass; labelled sample-corpus evaluation recall@3 <b>24/24</b>,
+refusal accuracy <b>6/6</b> (30 hand-labelled questions — a small demo set,
+not an external benchmark).</p></div>
+<script>
+const DOCS={
+"ecosave.md":"EcoSave AI forecasts food demand using Gradient Boosting and flags surplus food for safe redistribution. Food-safety checks mean unsafe food is never recommended for redistribution. The data is synthetic and clearly labelled. On a synthetic chronological hold-out, EcoSave reached MAE 11.44 and MAPE 11.6 percent. EcoSave is a synthetic MVP demo, not a production system, and no real-world savings are claimed.",
+"sdss.md":"The SDSS project used real public Sloan Digital Sky Survey DR19 catalogue data. It classified 257687 star, galaxy and quasar records using XGBoost with 19 predictors. Cleaning removed 22315 duplicate records. The model reached 95.12 percent accuracy and 0.9304 stratified cross-validation macro F1. Removing proper-motion variables changed macro F1 by only 0.0021 in a robustness check.",
+"speech.md":"The speech emotion project used the real public RAVDESS dataset of emotional speech recordings. It compared Logistic Regression, Random Forest, SVM and XGBoost on audio features across eight emotions. A speaker-independent split, where test speakers do not appear in training, still needs verification before any headline accuracy is claimed.",
+"rag.md":"The document chatbot chunks documents and retrieves relevant passages with hybrid TF-IDF and hashed embedding search. Answers are grounded in retrieved text and include source citations. When the documents do not contain an answer, the chatbot refuses instead of inventing one. It is built with Python, FastAPI and Docker.",
+"dashboard.md":"The dashboard work used clearly labelled synthetic sales data. It includes a Power BI style dashboard with DAX measures, an Excel workbook with pivot summaries, XLOOKUP and charts, and SQL reporting queries using joins, common table expressions and window functions. These are practice projects, not employer results.",
+"profile.md":"Gopi Sakurthi completed an MSc in Artificial Intelligence at the University of the West of Scotland, graduating in September 2026. His BE in Artificial Intelligence at Sasi Engineering College ran from January 2021 to December 2024 with CGPA 7.5. Core tools include Python, Pandas, NumPy, SQL, XGBoost, FastAPI and Docker. He is based in Hamilton, Scotland and is available immediately."};
+const STOP=new Set("the a an is are was were of in on for to and or with can you i me what how did does do".split(" "));
+const stem=w=>w.replace(/(ing|ed|es|s)$/,'');
+const tok=t=>(t.toLowerCase().match(/[a-z0-9]+/g)||[]).filter(w=>!STOP.has(w)).map(stem);
+const entries=Object.entries(DOCS).map(([src,text])=>({src,text,counts:tok(text).reduce((m,w)=>(m[w]=(m[w]||0)+1,m),{})}));
+const df={};entries.forEach(e=>Object.keys(e.counts).forEach(w=>df[w]=(df[w]||0)+1));
+function vec(counts){const v={};for(const w in counts)v[w]=(1+Math.log(counts[w]))*Math.log(1+entries.length/(1+(df[w]||0)));return v;}
+function answer(q){
+  const qc=tok(q).reduce((m,w)=>(m[w]=(m[w]||0)+1,m),{}),qv=vec(qc);
+  const qn=Math.sqrt(Object.values(qv).reduce((s,x)=>s+x*x,0))||1;
+  const scored=entries.map(e=>{const dv=vec(e.counts),dn=Math.sqrt(Object.values(dv).reduce((s,x)=>s+x*x,0))||1;
+    let dot=0;for(const w in qv)dot+=qv[w]*(dv[w]||0);
+    return{src:e.src,text:e.text,score:dot/(qn*dn)};}).sort((a,b)=>b.score-a.score);
+  const hits=scored.filter(h=>h.score>=0.08).slice(0,3);
+  if(!hits.length)return{answer:"I don't have that in the documents.",citations:[]};
+  const qt=new Set(tok(q));
+  const parts=hits.slice(0,2).map(h=>{
+    const sents=h.text.split(/(?<=[.!?])\s+/);
+    let best=sents[0],bs=-1;
+    for(const s of sents){const sc=new Set(tok(s).filter(w=>qt.has(w))).size;if(sc>bs){bs=sc;best=s;}}
+    return best+" ["+h.src+"]";});
+  return{answer:parts.join(" "),citations:hits.map(h=>({source:h.src,score:+h.score.toFixed(4)}))};
+}
+function ask(){const q=document.getElementById('q').value.trim();if(!q)return;
+  const r=answer(q);
+  document.getElementById('out').innerHTML="<b>Answer:</b> "+r.answer.replace(/</g,"&lt;")+
+   (r.citations.length?"\n<span class='cite'>Retrieved: "+r.citations.map(c=>c.source+" ("+c.score+")").join(", ")+"</span>":"");}
+const examples=["What accuracy did SDSS XGBoost reach?","Is EcoSave data real or synthetic?","What does the chatbot do when documents lack an answer?","What SQL techniques were used in dashboard work?","What is the capital of France?"];
+document.getElementById('chips').innerHTML=examples.map(e=>"<span class='chip' onclick=\"document.getElementById('q').value=this.textContent;ask()\">"+e+"</span>").join("");
+document.getElementById('q').addEventListener('keydown',e=>{if(e.key==='Enter')ask()});
+if(typeof module!=="undefined")module.exports={answer};
+</script></main></body></html>
